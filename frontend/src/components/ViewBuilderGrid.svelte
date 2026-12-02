@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowLeft, ArrowRight, Pencil, Plus, Trash2 } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import DataGrid from './DataGrid.svelte';
   import type { QueryResult } from '../lib/types';
 
@@ -53,16 +53,16 @@
         </button>
         <div class="column-slot__actions">
           <button type="button" class="icon-btn" aria-label={`Move ${item.label} left`} onclick={() => onMove(index, -1)} disabled={index === 0}>
-            <ArrowLeft size={14} />
+            <Icon name="arrow-left" size={14} />
           </button>
           <button type="button" class="icon-btn" aria-label={`Move ${item.label} right`} onclick={() => onMove(index, 1)} disabled={index === items.length - 1}>
-            <ArrowRight size={14} />
+            <Icon name="arrow-right" size={14} />
           </button>
           <button type="button" class="icon-btn" aria-label={`Edit ${item.label}`} onclick={() => onEdit(index)}>
-            <Pencil size={14} />
+            <Icon name="pencil" size={14} />
           </button>
           <button type="button" class="icon-btn icon-btn--danger" aria-label={`Remove ${item.label}`} onclick={() => onRemove(index)}>
-            <Trash2 size={14} />
+            <Icon name="trash" size={14} />
           </button>
         </div>
       </div>
@@ -74,7 +74,7 @@
       data-testid="view-builder-add-slot"
       onclick={onAdd}
     >
-      <Plus size={16} />
+      <Icon name="plus" size={16} />
       <span>Add column</span>
     </button>
   </div>

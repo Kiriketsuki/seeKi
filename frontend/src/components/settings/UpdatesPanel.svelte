@@ -1,13 +1,5 @@
 <script lang="ts">
-  import {
-    AlertCircle,
-    CircleCheck,
-    Download,
-    RefreshCw,
-    RotateCcw,
-    Upload,
-    X,
-  } from 'lucide-svelte';
+  import Icon from '../Icon.svelte';
   import PanelFrame from './PanelFrame.svelte';
   import {
     applyUpdate,
@@ -359,20 +351,20 @@
   {:else}
     {#if errorMsg}
       <div class="banner banner-error">
-        <AlertCircle size={14} />
+        <Icon name="alert" size={14} />
         <span>{errorMsg}</span>
         <button class="banner-dismiss" type="button" onclick={() => (errorMsg = null)} aria-label="Dismiss error">
-          <X size={12} />
+          <Icon name="close" size={12} />
         </button>
       </div>
     {/if}
 
     {#if successMsg}
       <div class="banner banner-success">
-        <CircleCheck size={14} />
+        <Icon name="success" size={14} />
         <span>{successMsg}</span>
         <button class="banner-dismiss" type="button" onclick={() => (successMsg = null)} aria-label="Dismiss success message">
-          <X size={12} />
+          <Icon name="close" size={12} />
         </button>
       </div>
     {/if}
@@ -440,17 +432,17 @@
     <div class="status-pill-row">
       {#if updateAvailable}
         <span class="status-pill status-pill--warning">
-          <AlertCircle size={12} />
+          <Icon name="alert" size={12} />
           Update available
         </span>
       {:else if latestKnown}
         <span class="status-pill status-pill--ok">
-          <CircleCheck size={12} />
+          <Icon name="success" size={12} />
           Up to date
         </span>
       {:else}
         <span class="status-pill status-pill--unknown">
-          <AlertCircle size={12} />
+          <Icon name="alert" size={12} />
           Update status unknown
         </span>
       {/if}
@@ -511,23 +503,23 @@
     <div class="actions">
       <button class="btn btn-secondary" type="button" onclick={handleCheck} disabled={checking}>
         <span class:spin={checking}>
-          <RefreshCw size={14} />
+          <Icon name="refresh" size={14} />
         </span>
         {checking ? 'Checking…' : 'Check for updates'}
       </button>
       <button
-        class="btn"
+        class="icon-trigger btn"
         class:btn-accent={installEnabled}
         class:btn-secondary={!installEnabled}
         type="button"
         onclick={() => (confirmAction = 'install')}
         disabled={!installEnabled}
       >
-        <Download size={14} />
+        <Icon name="download" size={14} />
         {applying ? 'Installing…' : 'Install update'}
       </button>
       <button class="btn btn-secondary" type="button" onclick={() => (confirmAction = 'rollback')} disabled={!previousExists || rollingBack}>
-        <RotateCcw size={14} />
+        <Icon name="undo" size={14} />
         {rollingBack ? 'Rolling back…' : 'Rollback'}
       </button>
     </div>
@@ -567,7 +559,7 @@
           <div class="loading-spinner small"></div>
           <span>Uploading…</span>
         {:else}
-          <Upload size={18} />
+          <Icon name="upload" size={18} />
           <span>Drop a binary here or click to browse</span>
         {/if}
       </div>
@@ -583,8 +575,8 @@
             <span>Size</span>
             <strong>{formatBytes(wipResult.size)}</strong>
           </div>
-          <button class="btn btn-accent" type="button" onclick={() => (confirmAction = 'wip')} disabled={applying}>
-            <Download size={14} />
+          <button class="icon-trigger btn btn-accent" type="button" onclick={() => (confirmAction = 'wip')} disabled={applying}>
+            <Icon name="download" size={14} />
             Apply WIP
           </button>
         </div>

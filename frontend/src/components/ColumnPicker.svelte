@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronLeft, ChevronRight, X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { fetchColumnSamples, fetchColumns } from '../lib/api';
   import { hopBadgeLabel } from '../lib/fk-columns';
   import type { ColumnInfo, TableInfo, ViewColumn, ViewDerivedColumn, ViewSourceRef } from '../lib/types';
@@ -486,7 +486,7 @@
           <p>Move through the steps, then save the output back into the header row.</p>
         </div>
         <button type="button" class="icon-btn" aria-label="Close column picker" onclick={onClose}>
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -689,13 +689,13 @@
         <button type="button" class="secondary" onclick={onClose}>Cancel</button>
         <div class="picker__footer-right">
           <button type="button" class="secondary" onclick={() => goToStep(Math.max(1, step - 1))} disabled={step === 1}>
-            <ChevronLeft size={14} />
+            <Icon name="chevron-left" size={14} />
             <span>Back</span>
           </button>
           {#if step < 4}
             <button type="button" class="primary" onclick={() => goToStep(step + 1)} disabled={!validateStep(step)}>
               <span>Next</span>
-              <ChevronRight size={14} />
+              <Icon name="chevron-right" size={14} />
             </button>
           {:else}
             <button type="button" class="primary" data-testid="view-column-picker-save" onclick={handleSave}>

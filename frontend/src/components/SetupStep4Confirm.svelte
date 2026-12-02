@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Loader, AlertCircle } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { setupSaveConfig, getStatus } from '../lib/api';
   import type { WizardData } from '../lib/types';
 
@@ -99,7 +99,7 @@
 <div class="step">
   {#if saveState === 'error'}
     <div class="error-banner" role="alert">
-      <AlertCircle size={16} />
+      <Icon name="alert" size={16} />
       <div class="error-content">
         <span class="error-msg">{saveError}</span>
         <button
@@ -107,7 +107,7 @@
           onclick={() => onGoToStep(1)}
           aria-label="Go back to connection setup"
         >
-          ← Fix connection settings
+          <Icon name="arrow-left" size={14} /> Fix connection settings
         </button>
       </div>
     </div>
@@ -164,7 +164,7 @@
       disabled={saveState === 'saving' || saveState === 'polling'}
       aria-label="Go back to branding"
     >
-      ← Back
+      <Icon name="arrow-left" size={14} /> Back
     </button>
     <button
       class="btn-save"
@@ -173,7 +173,7 @@
       aria-label="Save configuration and open app"
     >
       {#if saveState === 'saving' || saveState === 'polling'}
-        <Loader size={14} class="spin" />
+        <Icon name="loader" size={14} class="spin" />
         {saveState === 'polling' ? 'Starting up…' : 'Saving…'}
       {:else}
         Save & Open

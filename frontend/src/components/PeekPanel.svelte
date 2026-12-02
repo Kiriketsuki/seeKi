@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { ColumnInfo } from '../lib/types';
   import { formatCellValue, getColumnDisplayName } from '../lib/data-grid';
   import { isSensitiveColumn } from '../lib/sensitive-columns';
@@ -55,7 +55,7 @@
           <h3>{title}</h3>
         </div>
         <button type="button" class="peek-panel__close" aria-label="Close preview" onclick={onClose}>
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
