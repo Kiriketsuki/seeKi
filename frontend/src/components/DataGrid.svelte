@@ -1074,7 +1074,7 @@
       rgba(var(--sk-ink-rgb), 0.06) 75%
     );
     background-size: 200% 100%;
-    animation: sk-shimmer 1.4s ease-in-out infinite;
+    animation: sk-shimmer var(--sk-motion-shimmer) ease-in-out infinite;
   }
 
   @keyframes sk-shimmer {

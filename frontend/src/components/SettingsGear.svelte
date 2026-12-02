@@ -51,7 +51,7 @@
     background: var(--sk-accent-count);
     border-radius: 50%;
     border: 1.5px solid var(--sk-bg);
-    animation: badge-pulse 2s ease-in-out infinite;
+    animation: badge-pulse var(--sk-motion-pulse) ease-in-out infinite;
   }
 
   @keyframes badge-pulse {

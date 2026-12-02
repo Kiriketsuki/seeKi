@@ -1043,7 +1043,7 @@
     border: 3px solid rgba(var(--marble-vein-rgb), 0.1);
     border-top-color: var(--sk-accent-active);
     border-radius: var(--sk-radius-pill);
-    animation: spin 0.9s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .loading-spinner.small {
@@ -1053,7 +1053,7 @@
   }
 
   .spin {
-    animation: spin 0.9s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   @keyframes spin {

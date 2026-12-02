@@ -1,0 +1,33 @@
+scenario,variant,interaction,mean_fps,median_feedback_proxy_ms,unexpected_layout_shift_total
+workspace,before,icon hover,60,16,0
+workspace,before,keyboard focus,60,11,0
+workspace,before,press,60,15,0
+workspace,before,open,60,8,0
+workspace,before,close,60,16,0
+workspace,before,list remove,60,9,0
+workspace,before,list insert,60,7,0
+workspace,before,scroll,60,16,0
+workspace,before,drag,60,16,0
+workspace,before,table change,60,18,0
+workspace,before,settings,60,15,0
+workspace,before,data,60,16,0
+workspace,after,icon hover,60,16,0
+workspace,after,keyboard focus,60,12,0
+workspace,after,press,60,16,0
+workspace,after,open,60,5,0
+workspace,after,close,60,15,0
+workspace,after,list remove,60,11,0
+workspace,after,list insert,60,12,0
+workspace,after,scroll,60,16,0
+workspace,after,drag,60,17,0
+workspace,after,table change,60,18,0
+workspace,after,settings,60,15,0
+workspace,after,data,60,15,0
+setup,before,show fields,60,15,0
+setup,before,show URL,60,13,0
+setup,before,loading to error,60,15,0
+setup,before,loading to success,60,15,0
+setup,after,show fields,60,15,0
+setup,after,show URL,60,14,0
+setup,after,loading to error,60,15,0
+setup,after,loading to success,60,15,0

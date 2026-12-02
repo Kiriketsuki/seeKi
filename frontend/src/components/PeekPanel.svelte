@@ -220,7 +220,7 @@
     border-radius: 50%;
     border: 2px solid rgba(var(--sk-accent-active-rgb), 0.25);
     border-top-color: var(--sk-accent-active);
-    animation: sk-spin 0.7s linear infinite;
+    animation: sk-spin var(--sk-motion-spin) linear infinite;
   }
 
   @keyframes sk-spin {

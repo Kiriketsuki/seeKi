@@ -134,7 +134,7 @@
   }
 
   .spin {
-    animation: spin 1s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .grid-refresh-toolbar.is-disabled,

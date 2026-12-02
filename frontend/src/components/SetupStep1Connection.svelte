@@ -478,7 +478,7 @@
 
   .next-hint { font-size: var(--sk-font-size-sm); color: var(--sk-muted); }
 
-  :global(.spin) { animation: spin 1s linear infinite; }
+  :global(.spin) { animation: spin var(--sk-motion-spin) linear infinite; }
 
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>

@@ -959,7 +959,7 @@
     border: 2px solid rgba(var(--marble-vein-rgb), 0.1);
     border-top-color: var(--sk-accent-active);
     border-radius: 50%;
-    animation: spin 0.6s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .loading-spinner.small {
@@ -972,6 +972,6 @@
   }
 
   :global(.spin) {
-    animation: spin 0.8s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 </style>

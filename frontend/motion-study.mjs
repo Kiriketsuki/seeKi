@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import { preview } from "vite";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 const variant = process.argv[2];
 const workspace = variant.includes("workspace");
 const dir = "../docs/research/motion";
@@ -20,6 +20,11 @@ try {
   });
   const page = await context.newPage();
   await page.route("**/api/**", (r) => r.fulfill({ json: { mode: "setup" } }));
+  if (workspace) {
+    await page.route("**/api/preferences/presets/last-used/**", (route) =>
+      route.fulfill({ contentType: "application/json", body: "null" }),
+    );
+  }
   await page.goto("http://127.0.0.1:46815/seeki/");
   await page
     .locator(workspace ? ".action-dock" : ".mode-tab")
@@ -97,6 +102,7 @@ try {
           if (e.name === "click") samples.events.push(e.duration);
       }).observe({ type: "event", durationThreshold: 16 });
     });
+    const focusSamples = [];
     async function measure(name, action) {
       await page.evaluate((name) => {
         window.phase = name;
@@ -104,6 +110,9 @@ try {
       }, name);
       await action();
       await page.waitForTimeout(220);
+      if (name === "keyboard focus") {
+        focusSamples.push(await page.evaluate(() => window.lastFocus));
+      }
       await page.evaluate(() => {
         const frames = samples.frames.slice(window.phaseStart);
         const row = (samples.phases[window.phase] ||= {
@@ -132,16 +141,21 @@ try {
             const phase = window.phase;
             if (!phase) return;
             const start = event.timeStamp;
-            requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              const frameAt = performance.now();
               setTimeout(() => {
                 const row = (samples.phases[phase] ||= {
                   frames: 0,
                   ms: 0,
                   latency: [],
                 });
-                row.latency.push(performance.now() - start);
-              }, 0),
-            );
+                const total = performance.now() - start;
+                row.latency.push(total);
+                if (type === "focusin" && phase === "keyboard focus") {
+                  window.lastFocus = { total, waitForFrame: frameAt - start };
+                }
+              }, 0);
+            });
           },
           { capture: true, passive: true },
         );
@@ -150,7 +164,7 @@ try {
     if (workspace) {
       const search = page.locator(".action-dock [data-action=search]");
       const filter = page.getByTestId("table-search-input");
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < Number(process.env.MOTION_REPEATS || 3); i++) {
         await measure("icon hover", () => search.hover());
         await measure("keyboard focus", async () => {
           await search.focus();
@@ -244,6 +258,16 @@ try {
         cls: samples.cls,
       })),
     );
+    if (process.env.MOTION_RESULTS) {
+      const summary = await page.evaluate(() => ({
+        click: samples.events,
+        cls: samples.cls,
+      }));
+      await writeFile(
+        process.env.MOTION_RESULTS,
+        JSON.stringify({ focusSamples, ...summary }),
+      );
+    }
     await client.send("Page.stopScreencast");
     encoder.stdin.end();
     await encoded;

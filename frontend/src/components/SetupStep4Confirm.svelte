@@ -303,6 +303,6 @@
   .btn-save:hover:not(:disabled) { opacity: 0.92; }
   .btn-save:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 
-  :global(.spin) { animation: spin 1s linear infinite; }
+  :global(.spin) { animation: spin var(--sk-motion-spin) linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>

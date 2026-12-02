@@ -197,7 +197,6 @@
   .template-card:hover {
     border-color: rgba(var(--sk-accent-active-rgb), 0.32);
     box-shadow: var(--sk-shadow-pop);
-    transform: translateY(-2px);
   }
 
   .template-card__icon {
@@ -210,6 +209,10 @@
     background: rgba(255, 255, 255, 0.76);
     color: var(--sk-accent-active-strong);
     flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .template-card:hover { transform: translateY(-2px); }
   }
 
   .template-card__body {

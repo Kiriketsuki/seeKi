@@ -40,4 +40,4 @@ easing = "ease-out"  # CSS easing name or cubic-bezier(x1, y1, x2, y2)
 max_ms = 800         # lint error when a group ends later than this
 min_px = 1.0         # lint warning when the move is smaller at the smallest size
 trigger = "icon-trigger" # class of the button or link whose hover moves the icon
-delivery = "stylesheet"  # inline <style> | stylesheet (motion.css) | off
+delivery = "off"  # inline <style> | stylesheet (motion.css) | off
