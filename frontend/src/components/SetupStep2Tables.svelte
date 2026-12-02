@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import type { WizardData, TablePreview } from '../lib/types';
 
   let {
@@ -200,7 +201,7 @@
 
   <!-- Actions -->
   <div class="actions">
-    <button class="btn-back" onclick={onBack} aria-label="Go back to connection setup">← Back</button>
+    <button class="btn-back" onclick={onBack} aria-label="Go back to connection setup"><Icon name="arrow-left" size={14} /> Back</button>
     <div class="right-actions">
       {#if selectedCount === 0}
         <span class="hint">
@@ -215,7 +216,7 @@
         disabled={selectedCount === 0}
         aria-label="Proceed to branding"
       >
-        Next →
+        Next <Icon name="arrow-right" size={14} />
       </button>
     </div>
   </div>

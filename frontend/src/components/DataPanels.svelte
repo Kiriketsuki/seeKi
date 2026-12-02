@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronDown, ChevronUp, GripHorizontal, Plus } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import TableList from './TableList.svelte';
   import ViewList from './ViewList.svelte';
   import {
@@ -173,11 +173,11 @@
               aria-label="Create view"
               data-testid="data-panel-create-view"
             >
-              <Plus size={14} />
+              <Icon name="plus" size={14} />
             </button>
           {/if}
           <span class="drag-handle" aria-hidden="true">
-            <GripHorizontal size={14} />
+            <Icon name="grip" size={14} />
           </span>
           <button
             type="button"
@@ -187,9 +187,9 @@
             data-testid={`data-panel-toggle-${panel.id}`}
           >
             {#if $layoutStore.collapsed[panel.id]}
-              <ChevronDown size={14} />
+              <Icon name="chevron-down" size={14} />
             {:else}
-              <ChevronUp size={14} />
+              <Icon name="chevron-up" size={14} />
             {/if}
           </button>
         </div>

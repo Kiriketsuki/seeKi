@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { fetchColumns } from '../lib/api';
   import type { ColumnInfo, OutgoingRelationship, PickedRelatedColumn, TableRelationships } from '../lib/types';
 
@@ -118,7 +118,7 @@
           <p>Bring in columns from a linked table, so they show up right in this grid.</p>
         </div>
         <button type="button" class="icon-btn" aria-label="Close" onclick={onClose}>
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -135,7 +135,7 @@
                   aria-label={`Remove ${item.columnDisplayName} from ${item.tableDisplayName}`}
                   onclick={() => removePicked(item.schema, item.table, item.column)}
                 >
-                  <X size={14} />
+                  <Icon name="close" size={14} />
                 </button>
               </li>
             {/each}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Download, Filter, LayoutGrid, Search, X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import ColumnDropdown from './ColumnDropdown.svelte';
   import type { ColumnInfo, SortState } from '../lib/types';
 
@@ -162,7 +162,7 @@
       {#if searchVisible}
         <div id="dock-search-panel" class="dock-panel dock-panel--search" role="region" aria-label="Search rows">
           <div class="search-box">
-            <Search size={14} />
+            <Icon name="search" size={14} />
             <input
               bind:this={searchInputNode}
               type="text"
@@ -181,7 +181,7 @@
               disabled={controlsDisabled || searchQuery.length === 0}
               onclick={() => onSearchClear?.()}
             >
-              <X size={14} />
+              <Icon name="close" size={14} />
             </button>
           </div>
         </div>
@@ -216,7 +216,7 @@
         onfocus={() => { activeButtonIndex = 0; }}
         onclick={() => onToggleSearch?.()}
       >
-        <Search size={16} />
+        <Icon name="search" size={16} />
         <span>Search</span>
       </button>
 
@@ -236,7 +236,7 @@
         onclick={() => onToggleFilters?.()}
       >
         <span class="icon-stack">
-          <Filter size={16} />
+          <Icon name="filter" size={16} />
           {#if activeFilterCount > 0}
             <span class="badge">{activeFilterCount}</span>
           {/if}
@@ -260,7 +260,7 @@
         onclick={() => onToggleColumns?.()}
       >
         <span class="icon-stack">
-          <LayoutGrid size={16} />
+          <Icon name="layout-grid" size={16} />
           {#if hiddenColumnCount > 0}
             <span class="badge badge--neutral">{hiddenColumnCount}</span>
           {/if}
@@ -273,7 +273,7 @@
            would block legitimate exports without any functional benefit. -->
       <button
         type="button"
-        class="dock-button dock-button--export"
+        class="icon-trigger dock-button dock-button--export"
         class:active={false}
         data-action="export"
         aria-label={hasTable ? 'Export CSV' : 'Export CSV (select a table first)'}
@@ -284,7 +284,7 @@
         onfocus={() => { activeButtonIndex = 3; }}
         onclick={() => onExport?.()}
       >
-        <Download size={16} />
+        <Icon name="csv" size={16} />
         <span>Export</span>
       </button>
     </div>

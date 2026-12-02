@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "./components/Icon.svelte";
   import { onMount, tick } from 'svelte';
   import Sidebar from './components/Sidebar.svelte';
   import SettingsNav from './components/SettingsNav.svelte';
@@ -1775,7 +1776,7 @@
                         aria-label={`Remove exact filter on ${exactFilterLabel(column)}`}
                         onclick={() => removeExactFilter(column)}
                       >
-                        ×
+                        <Icon name="close" size={12} />
                       </button>
                     </span>
                   {/each}

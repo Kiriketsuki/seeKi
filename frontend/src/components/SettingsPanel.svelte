@@ -1,8 +1,5 @@
 <script lang="ts">
-  import {
-    X, RefreshCw, Download, RotateCcw, Upload,
-    CircleCheck, AlertCircle,
-  } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { UpdateStatus, VersionInfo, WipUploadResult } from '../lib/types';
   import {
     fetchVersion, fetchUpdateStatus, checkForUpdates,
@@ -290,7 +287,7 @@
       <div class="panel-header">
         <h2 class="panel-title">Settings</h2>
         <button class="close-btn" onclick={close} aria-label="Close settings">
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -305,19 +302,19 @@
           <!-- ── Error / Success banners ── -->
           {#if errorMsg}
             <div class="banner banner-error">
-              <AlertCircle size={14} />
+              <Icon name="alert" size={14} />
               <span>{errorMsg}</span>
               <button class="banner-dismiss" onclick={() => errorMsg = null}>
-                <X size={12} />
+                <Icon name="close" size={12} />
               </button>
             </div>
           {/if}
           {#if successMsg}
             <div class="banner banner-success">
-              <CircleCheck size={14} />
+              <Icon name="success" size={14} />
               <span>{successMsg}</span>
               <button class="banner-dismiss" onclick={() => successMsg = null}>
-                <X size={12} />
+                <Icon name="close" size={12} />
               </button>
             </div>
           {/if}
@@ -380,12 +377,12 @@
             <div class="status-row">
               {#if updateAvailable}
                 <span class="status-badge badge-update">
-                  <AlertCircle size={12} />
+                  <Icon name="alert" size={12} />
                   Update available
                 </span>
               {:else}
                 <span class="status-badge badge-ok">
-                  <CircleCheck size={12} />
+                  <Icon name="success" size={12} />
                   Up to date
                 </span>
               {/if}
@@ -398,17 +395,17 @@
                 onclick={handleCheck}
                 disabled={checking}
               >
-                <RefreshCw size={14} class={checking ? 'spin' : ''} />
+                <Icon name="refresh" size={14} class={checking ? 'spin' : ''} />
                 {checking ? 'Checking...' : 'Check for updates'}
               </button>
 
               {#if updateAvailable}
                 <button
-                  class="btn btn-accent"
+                  class="icon-trigger btn btn-accent"
                   onclick={() => confirmAction = 'install'}
                   disabled={applying}
                 >
-                  <Download size={14} />
+                  <Icon name="download" size={14} />
                   {applying ? 'Installing...' : 'Install update'}
                 </button>
               {/if}
@@ -419,7 +416,7 @@
                 disabled={!previousExists || rollingBack}
                 title={previousExists ? 'Roll back to previous version' : 'No previous version available'}
               >
-                <RotateCcw size={14} />
+                <Icon name="undo" size={14} />
                 {rollingBack ? 'Rolling back...' : 'Rollback'}
               </button>
             </div>
@@ -466,7 +463,7 @@
                 <div class="loading-spinner small"></div>
                 <span class="drop-text">Uploading...</span>
               {:else}
-                <Upload size={20} />
+                <Icon name="upload" size={20} />
                 <span class="drop-text">Drop binary here or click to browse</span>
               {/if}
             </div>
@@ -488,11 +485,11 @@
                   <span class="info-value">{formatBytes(wipResult.size)}</span>
                 </div>
                 <button
-                  class="btn btn-accent"
+                  class="icon-trigger btn btn-accent"
                   onclick={() => confirmAction = 'wip'}
                   disabled={applying}
                 >
-                  <Download size={14} />
+                  <Icon name="download" size={14} />
                   Apply WIP
                 </button>
               </div>

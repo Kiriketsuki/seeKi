@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CheckCircle, AlertCircle, Loader, Info } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { setupTestConnection } from '../lib/api';
   import type { WizardData, TestConnectionResult } from '../lib/types';
 
@@ -199,12 +199,12 @@
             </div>
           </div>
           <div class="info-banner warning">
-            <AlertCircle size={14} />
+            <Icon name="alert" size={14} />
             <span>Password-based SSH auth may not be supported on all servers.</span>
           </div>
         {:else if wizardData.ssh.auth_method === 'agent'}
           <div class="info-banner info">
-            <Info size={14} />
+            <Icon name="info" size={14} />
             <span>Will use <code>SSH_AUTH_SOCK</code> agent socket.</span>
           </div>
         {/if}
@@ -221,7 +221,7 @@
       aria-label="Test database connection"
     >
       {#if testState === 'loading'}
-        <Loader size={14} class="spin" />
+        <Icon name="loader" size={14} class="spin" />
         Testing…
       {:else}
         Test Connection
@@ -230,12 +230,12 @@
 
     {#if testState === 'success'}
       <span class="test-ok">
-        <CheckCircle size={14} />
+        <Icon name="success" size={14} />
         Connected — {testResult?.tables?.length ?? 0} tables found
       </span>
     {:else if testState === 'error'}
       <span class="test-err">
-        <AlertCircle size={14} />
+        <Icon name="alert" size={14} />
         {testError}
       </span>
     {/if}
@@ -249,7 +249,7 @@
       disabled={testState !== 'success'}
       aria-label="Proceed to table selection"
     >
-      Next →
+      Next <Icon name="arrow-right" size={14} />
     </button>
     {#if testState !== 'success'}
       <span class="next-hint">Test your connection first</span>

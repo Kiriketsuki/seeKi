@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronLeft, ChevronRight } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { PageSizePreference, PaginationMode } from '../lib/types';
 
   let {
@@ -69,7 +69,7 @@
         aria-label="Previous page"
         onclick={() => onPageChange?.(page - 1)}
       >
-        <ChevronLeft size={14} />
+        <Icon name="chevron-left" size={14} />
       </button>
       <span class="page-info">{page} of {totalPages}</span>
       <button
@@ -79,7 +79,7 @@
         aria-label="Next page"
         onclick={() => onPageChange?.(page + 1)}
       >
-        <ChevronRight size={14} />
+        <Icon name="chevron-right" size={14} />
       </button>
     </div>
   {/if}
