@@ -16,9 +16,8 @@ const TAG_MATCH: &str = "v[0-9]*";
 const TAG_EXCLUDE: &str = "v*[a-z]*[0-9]*";
 
 fn main() {
-    let manifest_dir = PathBuf::from(
-        std::env::var("CARGO_MANIFEST_DIR").expect("Cargo sets CARGO_MANIFEST_DIR"),
-    );
+    let manifest_dir =
+        PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("Cargo sets CARGO_MANIFEST_DIR"));
     watch_git_refs(&manifest_dir);
 
     let version = release_tag_version().unwrap_or_else(|| {
