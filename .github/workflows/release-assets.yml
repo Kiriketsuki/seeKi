@@ -39,10 +39,10 @@ jobs:
                     - os: ubuntu-latest
                       target: x86_64-unknown-linux-musl
                       asset_name: seeki-x86_64-linux-musl
-                    - os: macos-14
+                    - os: macos-15
                       target: x86_64-apple-darwin
                       asset_name: seeki-x86_64-darwin
-                    - os: macos-14
+                    - os: macos-15
                       target: aarch64-apple-darwin
                       asset_name: seeki-aarch64-darwin
         steps:
