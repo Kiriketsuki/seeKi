@@ -1,0 +1,144 @@
+name: Release Assets
+
+# The kTemplate release module makes the GitHub Release with notes only. The
+# seeKi in-app updater (src/update/github.rs) downloads a binary and its
+# sha256 file from each release. This workflow builds those six files for a
+# calver tag and attaches them to the release that the Release run makes.
+# The asset names are a contract with the updater. Do not rename them.
+
+on:
+    push:
+        tags:
+            - "v[0-9][0-9].[0-9]+.[0-9]+.[0-9]+"
+            - "v[0-9][0-9].[0-9]+.[0-9]+.[0-9]+[a-z]+"
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "Existing release tag to build and attach assets to, for example v26.8.1.2"
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-assets-${{ github.event.inputs.tag || github.ref_name }}
+    cancel-in-progress: false
+
+env:
+    CARGO_TERM_COLOR: always
+
+jobs:
+    build:
+        name: Build ${{ matrix.target }}
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: ubuntu-latest
+                      target: x86_64-unknown-linux-musl
+                      asset_name: seeki-x86_64-linux-musl
+                    - os: macos-14
+                      target: x86_64-apple-darwin
+                      asset_name: seeki-x86_64-darwin
+                    - os: macos-14
+                      target: aarch64-apple-darwin
+                      asset_name: seeki-aarch64-darwin
+        steps:
+            # build.rs reads the version from the tag at HEAD, so the checkout
+            # needs the full history and the tags.
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.inputs.tag || github.ref }}
+                  fetch-depth: 0
+
+            - name: Setup Node.js 20
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+
+            - name: Build frontend
+              run: |
+                  npm ci --prefix frontend
+                  npm run build --prefix frontend
+
+            - name: Install musl tools
+              if: matrix.target == 'x86_64-unknown-linux-musl'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y musl-tools
+
+            - name: Install Rust toolchain
+              uses: dtolnay/rust-toolchain@stable
+              with:
+                  targets: ${{ matrix.target }}
+
+            - name: Build release binary
+              run: cargo build --locked --release --target ${{ matrix.target }}
+
+            - name: Package release assets
+              env:
+                  ASSET_NAME: ${{ matrix.asset_name }}
+                  TARGET: ${{ matrix.target }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p release-assets
+                  cp "target/$TARGET/release/seeki" "release-assets/$ASSET_NAME"
+                  chmod +x "release-assets/$ASSET_NAME"
+                  shasum -a 256 "release-assets/$ASSET_NAME" | awk '{print $1}' > "release-assets/$ASSET_NAME.sha256"
+
+            - name: Upload build artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: release-${{ matrix.target }}
+                  path: |
+                      release-assets/${{ matrix.asset_name }}
+                      release-assets/${{ matrix.asset_name }}.sha256
+                  if-no-files-found: error
+
+    attach:
+        name: Attach assets to the release
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Download build artifacts
+              uses: actions/download-artifact@v4
+              with:
+                  path: release-assets
+                  pattern: release-*
+                  merge-multiple: true
+
+            - name: Check the asset contract
+              run: |
+                  set -euo pipefail
+                  for file in \
+                      seeki-x86_64-linux-musl seeki-x86_64-linux-musl.sha256 \
+                      seeki-x86_64-darwin seeki-x86_64-darwin.sha256 \
+                      seeki-aarch64-darwin seeki-aarch64-darwin.sha256; do
+                      test -f "release-assets/$file"
+                  done
+
+            # The Release run makes the release from the same tag push. This
+            # step waits for it, so that the two runs never both create it.
+            - name: Wait for the release and attach the assets
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+              run: |
+                  set -euo pipefail
+                  for _ in $(seq 1 60); do
+                      if gh release view "$TAG" >/dev/null 2>&1; then
+                          gh release upload "$TAG" release-assets/* --clobber
+                          exit 0
+                      fi
+                      sleep 15
+                  done
+                  echo "::error::Release $TAG does not exist after 15 minutes. Check the Release run."
+                  exit 1
