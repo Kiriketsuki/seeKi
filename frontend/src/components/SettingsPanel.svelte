@@ -526,7 +526,7 @@
     -webkit-backdrop-filter: var(--sk-glass-sidebar-blur);
     border-left: 1px solid var(--sk-border);
     box-shadow: -4px 0 24px rgba(var(--marble-vein-rgb), 0.06);
-    animation: slide-in 0.2s ease-out;
+    animation: slide-in var(--sk-motion-panel) var(--sk-motion-enter);
   }
 
   @keyframes slide-in {
@@ -562,7 +562,7 @@
     background: var(--sk-glass-button);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease;
   }
 
   .close-btn:hover {
@@ -784,7 +784,7 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
     white-space: nowrap;
   }
 
@@ -870,7 +870,7 @@
     background: rgba(var(--marble-vein-rgb), 0.18);
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.2s ease;
+    transition: background var(--sk-motion-panel) ease;
     padding: 3px;
   }
 
@@ -891,7 +891,7 @@
     border-radius: var(--sk-radius-pill);
     background: white;
     box-shadow: 0 1px 3px rgba(var(--marble-vein-rgb), 0.2);
-    transition: transform 0.2s ease;
+    transition: transform var(--sk-motion-panel) ease;
   }
 
   .channel-toggle.active .toggle-thumb {
@@ -911,7 +911,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     background: rgba(255, 255, 255, 0.45);
-    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    transition: border-color var(--sk-motion-control) ease, background var(--sk-motion-control) ease, color var(--sk-motion-control) ease;
   }
 
   .drop-zone:hover,

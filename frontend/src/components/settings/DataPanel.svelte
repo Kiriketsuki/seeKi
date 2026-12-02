@@ -166,7 +166,7 @@
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.15s ease;
+    transition: background var(--sk-motion-control) ease;
   }
 
   .danger:hover:not(:disabled) {
@@ -207,7 +207,7 @@
     padding: var(--sk-space-sm) var(--sk-space-md);
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.12s ease;
+    transition: background var(--sk-motion-feedback) ease;
   }
 
   .mode-btn + .mode-btn {

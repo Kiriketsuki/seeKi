@@ -1953,7 +1953,7 @@
   }
 
   .sidebar-panel-enter {
-    animation: sk-fade-in 180ms ease-out;
+    animation: sk-fade-in var(--sk-motion-panel) var(--sk-motion-enter);
     height: 100%;
     min-height: 0;
   }
@@ -1970,7 +1970,7 @@
     display: flex;
     min-width: 0;
     min-height: 0;
-    animation: sk-fade-in 200ms ease-out;
+    animation: sk-fade-in var(--sk-motion-panel) var(--sk-motion-enter);
   }
 
   .main {
@@ -2082,7 +2082,7 @@
     inset: 0 0 var(--sk-dock-clearance) 0;
     min-width: 0;
     min-height: 0;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .grid-content.stale {
@@ -2273,7 +2273,7 @@
     justify-content: center;
     padding: var(--sk-space-lg);
     z-index: 1000;
-    animation: dg-fade 120ms ease-out;
+    animation: dg-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   .draft-guard-card {
@@ -2286,7 +2286,7 @@
     border-radius: var(--sk-radius-md);
     padding: var(--sk-space-lg);
     box-shadow: var(--sk-shadow-pop);
-    animation: dg-pop 140ms ease-out;
+    animation: dg-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .draft-guard-title {

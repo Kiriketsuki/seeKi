@@ -1199,7 +1199,7 @@
     justify-content: center;
     padding: var(--sk-space-lg);
     z-index: 1000;
-    animation: dialog-fade 120ms ease-out;
+    animation: dialog-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   .dialog-card {
@@ -1210,7 +1210,7 @@
     border-radius: var(--sk-radius-lg);
     padding: var(--sk-space-xl);
     box-shadow: var(--sk-shadow-pop);
-    animation: dialog-pop 140ms ease-out;
+    animation: dialog-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .dialog-title {
@@ -1244,7 +1244,7 @@
     font-weight: 500;
     cursor: pointer;
     padding: var(--sk-space-sm) var(--sk-space-md);
-    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .dialog-btn:disabled {

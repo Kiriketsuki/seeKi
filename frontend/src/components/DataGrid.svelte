@@ -1013,7 +1013,7 @@
     color: var(--sk-ink-muted);
     cursor: pointer;
     opacity: 0.5;
-    transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+    transition: opacity var(--sk-motion-feedback) ease, background var(--sk-motion-feedback) ease, color var(--sk-motion-feedback) ease;
   }
 
   .grid-card :global(.rgCell:hover .sk-cell-reveal),

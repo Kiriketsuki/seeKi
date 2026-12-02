@@ -212,7 +212,7 @@
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     padding: var(--sk-space-lg);
-    animation: sk-fade-in 140ms ease-out;
+    animation: sk-fade-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .related-dialog {

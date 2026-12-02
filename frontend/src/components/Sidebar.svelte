@@ -247,7 +247,7 @@
     -webkit-backdrop-filter: var(--sk-glass-sidebar-blur);
     border-right: 1px solid var(--sk-border);
     box-shadow: 1px 0 0 rgba(255, 255, 255, 0.45), 8px 0 28px rgba(var(--marble-vein-rgb), 0.045);
-    transition: width 0.2s ease, min-width 0.2s ease;
+    transition: width var(--sk-motion-panel) ease, min-width var(--sk-motion-panel) ease;
     overflow: hidden;
   }
 
@@ -361,7 +361,7 @@
     color: var(--sk-muted);
     border-radius: var(--sk-radius-sm);
     flex-shrink: 0;
-    transition: background 0.12s ease, color 0.12s ease;
+    transition: background var(--sk-motion-feedback) ease, color var(--sk-motion-feedback) ease;
   }
 
   .toggle:hover {
@@ -386,7 +386,7 @@
     border: none;
     border-radius: var(--sk-radius-md);
     cursor: pointer;
-    transition: background 0.12s ease, box-shadow 0.12s ease;
+    transition: background var(--sk-motion-feedback) ease, box-shadow var(--sk-motion-feedback) ease;
   }
 
   .mark-toggle:hover {
@@ -420,7 +420,7 @@
     height: calc(100% - var(--sk-space-xs) * 2);
     background: rgba(var(--marble-count-rgb), 0.18);
     border-radius: var(--sk-radius-sm);
-    transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--sk-motion-panel) cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
   }
 
@@ -437,7 +437,7 @@
     padding: var(--sk-space-sm);
     font: inherit;
     font-weight: 500;
-    transition: color 150ms ease;
+    transition: color var(--sk-motion-control) ease;
   }
 
   .mode-button.active {
@@ -469,7 +469,7 @@
     height: 32px;
     background: rgba(var(--marble-count-rgb), 0.18);
     border-radius: var(--sk-radius-sm);
-    transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--sk-motion-panel) cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
   }
 
@@ -486,7 +486,7 @@
     border-radius: var(--sk-radius-sm);
     background: transparent;
     color: var(--sk-secondary-strong);
-    transition: color 150ms ease;
+    transition: color var(--sk-motion-control) ease;
   }
 
   .mode-icon.active {

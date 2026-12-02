@@ -1,0 +1,28 @@
+:root {
+  --sk-motion-feedback: 80ms;
+  --sk-motion-control: 110ms;
+  --sk-motion-panel: 160ms;
+  --sk-motion-enter: cubic-bezier(.2, 0, 0, 1);
+  --sk-motion-spring: cubic-bezier(.2, .8, .32, 1.12);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button:enabled:hover > .sk-icon {
+    scale: 1.06;
+  }
+  button > .sk-icon {
+    transition: scale var(--sk-motion-control) var(--sk-motion-spring);
+  }
+  button:enabled:active > .sk-icon {
+    scale: .96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

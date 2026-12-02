@@ -189,9 +189,9 @@
     padding: var(--sk-space-lg);
     text-align: left;
     transition:
-      transform 0.18s ease,
-      border-color 0.18s ease,
-      box-shadow 0.18s ease;
+      transform var(--sk-motion-panel) ease,
+      border-color var(--sk-motion-panel) ease,
+      box-shadow var(--sk-motion-panel) ease;
   }
 
   .template-card:hover {
@@ -241,7 +241,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sk-space-sm);
-    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .secondary:hover:not(:disabled) {

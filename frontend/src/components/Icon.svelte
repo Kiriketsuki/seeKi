@@ -9,6 +9,6 @@
   } = $props();
 </script>
 
-<span class={className} aria-hidden="true" style="display:inline-flex;flex:none;line-height:0">
+<span class={["sk-icon", className]} aria-hidden="true" style="display:inline-flex;flex:none;line-height:0">
   {@html iconMarkup(name, size)}
 </span>

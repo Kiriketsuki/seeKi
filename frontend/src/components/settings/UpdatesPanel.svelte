@@ -683,7 +683,7 @@
     align-items: center;
     justify-content: center;
     padding: var(--sk-space-lg);
-    animation: confirm-fade 120ms ease-out;
+    animation: confirm-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   /* sk-confirm-modal */
@@ -692,7 +692,7 @@
     width: 100%;
     background: rgba(255, 255, 255, 0.97);
     box-shadow: var(--sk-shadow-pop);
-    animation: confirm-pop 140ms ease-out;
+    animation: confirm-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .confirm-card,
@@ -819,7 +819,7 @@
     padding: 0 var(--sk-space-md);
     font: inherit;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   select:focus {
@@ -836,7 +836,7 @@
     background: rgba(var(--marble-vein-rgb), 0.18);
     padding: 3px;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background var(--sk-motion-control) ease;
     flex-shrink: 0;
   }
 
@@ -858,7 +858,7 @@
     background: white;
     box-shadow: 0 1px 3px rgba(var(--marble-vein-rgb), 0.2);
     transform: translateX(0);
-    transition: transform 0.15s ease;
+    transition: transform var(--sk-motion-control) ease;
   }
 
   .toggle--active .toggle-thumb {
@@ -877,7 +877,7 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
     white-space: nowrap;
   }
 
@@ -993,7 +993,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     background: rgba(255, 255, 255, 0.45);
-    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    transition: border-color var(--sk-motion-control), background var(--sk-motion-control), color var(--sk-motion-control);
   }
 
   .drop-zone:hover {

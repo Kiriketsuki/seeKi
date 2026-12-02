@@ -127,7 +127,7 @@
     color: var(--sk-text);
     font-family: var(--sk-font-ui);
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .field input:focus {
@@ -257,7 +257,7 @@
     font-size: var(--sk-font-size-body);
     color: var(--sk-text);
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    transition: background var(--sk-motion-control), border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .btn-back:hover {
@@ -276,7 +276,7 @@
     font-size: var(--sk-font-size-md);
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: opacity var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
     box-shadow: var(--sk-shadow-accent);
   }
 

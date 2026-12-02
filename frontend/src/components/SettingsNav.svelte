@@ -58,7 +58,7 @@
     font-size: var(--sk-font-size-body);
     text-align: left;
     cursor: pointer;
-    transition: background 0.12s ease;
+    transition: background var(--sk-motion-feedback) ease;
   }
 
   /* hover: teal soft wash */

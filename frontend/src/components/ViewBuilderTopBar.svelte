@@ -288,7 +288,7 @@
     font-weight: 500;
     padding: var(--sk-space-sm) var(--sk-space-md);
     white-space: nowrap;
-    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
   }
 
   .toggle-chip {

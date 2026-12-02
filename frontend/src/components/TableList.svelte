@@ -380,7 +380,7 @@
     background: none;
     color: var(--sk-muted);
     cursor: pointer;
-    transition: background 120ms ease, color 120ms ease;
+    transition: background var(--sk-motion-feedback) ease, color var(--sk-motion-feedback) ease;
   }
 
   .schema-toggle:hover {
@@ -541,7 +541,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     opacity: 0;
-    transition: opacity 120ms ease;
+    transition: opacity var(--sk-motion-feedback) ease;
   }
 
   .table-row:hover .table-item-rename-trigger,
@@ -593,7 +593,7 @@
     border-radius: var(--sk-radius-sm);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: transform 120ms ease, background 120ms ease;
+    transition: transform var(--sk-motion-feedback) ease, background var(--sk-motion-feedback) ease;
   }
 
   .partition-toggle.expanded {

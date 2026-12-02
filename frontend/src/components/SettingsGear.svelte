@@ -33,7 +33,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     flex-shrink: 0;
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, background var(--sk-motion-control) ease;
   }
 
   .gear-btn:hover {

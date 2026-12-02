@@ -153,7 +153,7 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .column-slot--filled:hover {
@@ -209,7 +209,7 @@
     background: rgba(var(--sk-accent-active-rgb), 0.05);
     color: var(--sk-accent-active-strong);
     font: inherit;
-    transition: background 0.15s;
+    transition: background var(--sk-motion-control);
   }
 
   .column-slot--empty:hover {
@@ -227,7 +227,7 @@
     background: transparent;
     color: var(--sk-secondary-strong);
     cursor: pointer;
-    transition: background 0.12s, border-color 0.12s;
+    transition: background var(--sk-motion-feedback), border-color var(--sk-motion-feedback);
   }
 
   .icon-btn:hover:not(:disabled) {

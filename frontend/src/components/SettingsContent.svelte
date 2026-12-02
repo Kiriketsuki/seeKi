@@ -72,7 +72,7 @@
     max-width: 860px;
     margin: 0 auto;
     width: 100%;
-    animation: sk-panel-fade 180ms ease-out;
+    animation: sk-panel-fade var(--sk-motion-panel) var(--sk-motion-enter);
   }
 
   @keyframes sk-panel-fade {

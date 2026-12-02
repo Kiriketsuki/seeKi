@@ -318,10 +318,10 @@
     overflow: hidden;
     pointer-events: auto;
     transition:
-      grid-template-rows 0.18s ease,
-      box-shadow 0.18s ease,
-      border-color 0.18s ease,
-      transform 0.12s ease;
+      grid-template-rows var(--sk-motion-panel) ease,
+      box-shadow var(--sk-motion-panel) ease,
+      border-color var(--sk-motion-panel) ease,
+      transform var(--sk-motion-feedback) ease;
   }
 
   .dock-surface.panel-open {
@@ -340,7 +340,7 @@
     /* sit above sk-material ::before texture and ::after sheen layers */
     position: relative;
     z-index: 1;
-    transition: opacity 0.16s ease;
+    transition: opacity var(--sk-motion-control) ease;
   }
 
   .dock-panels.panel-open {
@@ -441,10 +441,10 @@
     font-weight: 500;
     cursor: pointer;
     transition:
-      background 0.16s ease,
-      color 0.16s ease,
-      border-color 0.16s ease,
-      box-shadow 0.16s ease;
+      background var(--sk-motion-control) ease,
+      color var(--sk-motion-control) ease,
+      border-color var(--sk-motion-control) ease,
+      box-shadow var(--sk-motion-control) ease;
   }
 
   /* hover: white-glass lift + teal hairline border */

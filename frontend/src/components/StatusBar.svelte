@@ -125,7 +125,7 @@
     background: var(--sk-glass-button);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: color 0.12s ease, border-color 0.12s ease;
+    transition: color var(--sk-motion-feedback) ease, border-color var(--sk-motion-feedback) ease;
   }
 
   .page-btn:hover:not(:disabled) {
@@ -178,7 +178,7 @@
     padding: 3px calc(var(--sk-space-lg) + 4px) 3px var(--sk-space-sm);
     cursor: pointer;
     outline: none;
-    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    transition: border-color var(--sk-motion-feedback) ease, box-shadow var(--sk-motion-feedback) ease;
   }
 
   .page-size-select:focus {

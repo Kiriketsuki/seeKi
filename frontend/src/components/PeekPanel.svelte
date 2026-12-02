@@ -119,7 +119,7 @@
     background: rgba(var(--sk-ink-rgb), 0.3);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
-    animation: sk-fade-in 140ms ease-out;
+    animation: sk-fade-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .peek-panel {
@@ -135,7 +135,7 @@
     -webkit-backdrop-filter: blur(18px);
     box-shadow: var(--sk-shadow-pop);
     padding: var(--sk-space-xl);
-    animation: sk-peek-slide-in 160ms ease-out;
+    animation: sk-peek-slide-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   @keyframes sk-peek-slide-in {

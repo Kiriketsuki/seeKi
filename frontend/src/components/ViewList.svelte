@@ -412,7 +412,7 @@
   .actions-trigger {
     opacity: 0;
     transform: translateY(2px);
-    transition: opacity 120ms ease, transform 120ms ease;
+    transition: opacity var(--sk-motion-feedback) ease, transform var(--sk-motion-feedback) ease;
   }
 
   .view-row:hover .actions-trigger,
@@ -534,7 +534,7 @@
     justify-content: center;
     padding: var(--sk-space-lg);
     z-index: 1000;
-    animation: dialog-fade 120ms ease-out;
+    animation: dialog-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   .dialog-card {
@@ -544,7 +544,7 @@
     border-radius: var(--sk-radius-md);
     padding: var(--sk-space-lg);
     box-shadow: var(--sk-shadow-pop);
-    animation: dialog-pop 140ms ease-out;
+    animation: dialog-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .dialog-title {
