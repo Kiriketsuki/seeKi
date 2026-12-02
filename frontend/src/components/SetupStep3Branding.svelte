@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import type { WizardData } from '../lib/types';
 
   let {
@@ -71,7 +72,7 @@
 
   <!-- Actions -->
   <div class="actions">
-    <button class="btn-back" onclick={onBack} aria-label="Go back to table selection">← Back</button>
+    <button class="btn-back" onclick={onBack} aria-label="Go back to table selection"><Icon name="arrow-left" size={14} /> Back</button>
     <div class="right-actions">
       {#if titleEmpty}
         <span class="hint">Title is required</span>
@@ -82,7 +83,7 @@
         disabled={titleEmpty}
         aria-label="Proceed to confirmation"
       >
-        Next →
+        Next <Icon name="arrow-right" size={14} />
       </button>
     </div>
   </div>

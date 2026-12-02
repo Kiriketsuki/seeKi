@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Settings } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
 
   let {
     updateAvailable = false,
@@ -11,7 +11,7 @@
 </script>
 
 <button class="gear-btn" {onclick} aria-label="Settings">
-  <Settings size={16} />
+  <Icon name="settings" size={16} />
   {#if updateAvailable}
     <span class="badge" aria-label="Update available"></span>
   {/if}

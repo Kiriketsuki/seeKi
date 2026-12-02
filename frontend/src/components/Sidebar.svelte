@@ -1,6 +1,6 @@
 <script lang="ts">
   import { type Snippet } from 'svelte';
-  import { ChevronLeft, LayoutGrid, Settings } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import {
     SIDEBAR_COLLAPSED_KEY,
     SIDEBAR_WIDTH_DEFAULT,
@@ -131,7 +131,7 @@
         aria-label="Collapse sidebar"
         data-testid="sidebar-toggle"
       >
-        <ChevronLeft size={16} />
+        <Icon name="chevron-left" size={16} />
       </button>
     {/if}
   </div>
@@ -149,7 +149,7 @@
           onclick={() => selectMode('tables')}
           data-testid="sidebar-mode-data"
         >
-          <LayoutGrid size={16} />
+          <Icon name="layout-grid" size={16} />
         </button>
         <button
           type="button"
@@ -162,7 +162,7 @@
           data-testid="sidebar-mode-settings"
         >
           <span class="badge-wrapper">
-            <Settings size={16} />
+            <Icon name="settings" size={16} />
             {#if showSettingsBadge}
               <span class="mode-badge"></span>
             {/if}

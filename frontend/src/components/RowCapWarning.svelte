@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import type { RowCapState } from '../lib/infinite-scroll';
 
   let {
@@ -12,7 +13,7 @@
 
 {#if capState === 'hard'}
   <div class="cap-banner cap-banner--hard" role="alert" aria-live="polite">
-    <span class="cap-icon" aria-hidden="true">⚠</span>
+    <span class="cap-icon" aria-hidden="true"><Icon name="alert" size={16} /></span>
     <span>
       Showing the first {loadedCount.toLocaleString()} rows. This table has more data — use filters
       or search to narrow your view.

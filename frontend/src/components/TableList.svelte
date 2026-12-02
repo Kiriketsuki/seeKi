@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronRight, Layers, Pencil, Search, Tags } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { SCHEMA_PREFIXES_KEY } from '../lib/constants';
   import type { TableInfo } from '../lib/types';
 
@@ -195,7 +195,7 @@
 
   <div class="search-row">
     <label class="panel-search table-search" data-testid="table-list-search">
-      <Search size={14} />
+      <Icon name="search" size={14} />
       <input
         bind:value={search}
         class="panel-search-input table-search-input"
@@ -216,7 +216,7 @@
       onclick={toggleSchemaPrefixes}
       data-testid="schema-prefix-toggle"
     >
-      <Tags size={14} />
+      <Icon name="tags" size={14} />
     </button>
   </div>
 
@@ -254,7 +254,7 @@
                 onclick={() => toggleExpanded(tableKey(table))}
                 data-testid={`partition-toggle-${tableKey(table)}`}
               >
-                <ChevronRight size={12} />
+                <Icon name="chevron-right" size={12} />
               </button>
             {/if}
             <button
@@ -276,7 +276,7 @@
               {/if}
               {#if table.is_partitioned}
                 <span class="partition-badge" title="Partitioned table">
-                  <Layers size={11} />
+                  <Icon name="layers" size={11} />
                 </span>
               {/if}
               {#if table.row_count_estimate != null}
@@ -293,7 +293,7 @@
               }}
               data-testid={`table-item-rename-trigger-${tableKey(table)}`}
             >
-              <Pencil size={12} />
+              <Icon name="pencil" size={12} />
             </button>
           {/if}
         </div>
@@ -319,7 +319,7 @@
       {/each}
     {:else}
       <div class="empty-state" data-testid="table-list-empty">
-        No tables match “{search.trim()}”.
+        <Icon name="search" size={14} /> No tables match “{search.trim()}”.
       </div>
     {/if}
   </div>
