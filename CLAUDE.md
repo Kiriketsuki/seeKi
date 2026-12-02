@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is SeeKi?
 
-A read-only, spreadsheet-like database viewer for casual (non-technical) users. Single Rust binary with embedded frontend assets. Currently supports PostgreSQL; SQLite planned for v0.2.
+A read-only, spreadsheet-like database viewer for casual (non-technical) users. Single Rust binary with embedded frontend assets. Currently supports PostgreSQL. SQLite comes in v0.2.
 
-Key design principle: **no visible SQL anywhere** — users interact through a spreadsheet-like grid with click-to-sort, search, and filtering.
+Key design principle: **no visible SQL anywhere**. Users interact through a spreadsheet-like grid with click-to-sort, search, and filtering.
 
 ## Build & Run
 
@@ -37,7 +37,7 @@ The server listens on `http://127.0.0.1:3141` by default (configurable in `seeki
 
 ## Configuration
 
-Config is loaded from `seeki.toml` (CWD) or `~/.config/seeki/config.toml`. See `seeki.toml.example` for the format. The config file is gitignored since it contains DB credentials.
+SeeKi loads config from `seeki.toml` (CWD) or `~/.config/seeki/config.toml`. See `seeki.toml.example` for the format. `.gitignore` lists the config file, because it contains DB credentials.
 
 ## Architecture
 
@@ -60,15 +60,15 @@ src/
 
 **Adding a new database engine**: Add a `db/<engine>.rs` implementing the same functions as `postgres.rs` (`list_tables`, `get_columns`, `query_rows`), add a variant to `DatabasePool` and `DatabaseKind`, wire up the match arms.
 
-**Frontend**: Svelte 5 + RevoGrid in `frontend/`. Assets are embedded into the binary via `rust-embed` for single-binary deployment. Key components: `App.svelte` (main shell), `ViewBuilder.svelte` (custom view builder), `ViewList.svelte` (sidebar view list), `ColumnPicker.svelte` (column selection dialog), `DataGrid.svelte`, `ActionDock.svelte`, `StatusBar.svelte`.
+**Frontend**: Svelte 5 + RevoGrid in `frontend/`. `rust-embed` embeds the assets into the binary for single-binary deployment. Key components: `App.svelte` (main shell), `ViewBuilder.svelte` (custom view builder), `ViewList.svelte` (sidebar view list), `ColumnPicker.svelte` (column selection dialog), `DataGrid.svelte`, `ActionDock.svelte`, `StatusBar.svelte`.
 
 ## SQL Injection Prevention
 
-Table and column names are validated (alphanumeric + underscore only) before string interpolation into SQL. Actual values use parameterized queries via sqlx. Maintain this pattern — never interpolate user-supplied values into SQL strings.
+The code validates table and column names (alphanumeric + underscore only) before string interpolation into SQL. Actual values use parameterized queries via sqlx. Maintain this pattern. Never interpolate user-supplied values into SQL strings.
 
 ## GitHub Automation
 
-The `issue-branch-handler.yml` workflow auto-creates branches and draft PRs when issues are labeled (epic/feature/task/bug/hotfix). Branch naming follows `<prefix>/<issue-number>-<sanitized-title>`. Child issues branch from their parent issue's branch when one exists.
+The kTemplate `issue-branch-handler.yml` workflow makes the branch and a draft PR when an issue gets the `start` label. The issue also needs a type label (epic/feature/task/bug/hotfix). Branch naming follows `<prefix>/<issue-number>-<sanitized-title>`. Child issues branch from their parent issue's branch when one exists.
 
 ## Rust Edition
 

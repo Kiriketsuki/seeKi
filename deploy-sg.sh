@@ -5,7 +5,20 @@ REMOTE="sg-server"
 REMOTE_DIR="/home/sg-server-user/.seeki"
 BINARY="seeki"
 TARGET="x86_64-unknown-linux-musl"
-VERSION=$(cat VERSION)
+
+# Label for the deploy messages and the backup file names. It is the nearest
+# calver release tag that HEAD contains, the same value that build.rs bakes
+# into the binary. Prerelease tags such as v26.5.1.0n260424gf676446 do not
+# count. Without git or a tag, the label is "untagged".
+release_label() {
+  local tag
+  tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude 'v*[a-z]*[0-9]*' 2>/dev/null) || tag=""
+  if [ -n "$tag" ]; then
+    printf '%s\n' "${tag#v}"
+  else
+    printf 'untagged\n'
+  fi
+}
 
 usage() {
   echo "Usage: $0 {deploy|rollback|status}"
@@ -17,12 +30,10 @@ usage() {
 }
 
 cmd_deploy() {
-  CARGO_VERSION=$(grep '^version' Cargo.toml | head -1 | sed 's/.*"\(.*\)".*/\1/')
-  VERSION_SEMVER=$(echo "$VERSION" | rev | cut -d. -f1-3 | rev)
-  if [ "$VERSION_SEMVER" != "$CARGO_VERSION" ]; then
-    echo "FATAL: VERSION ($VERSION → $VERSION_SEMVER) != Cargo.toml ($CARGO_VERSION) — sync them first"
-    exit 1
-  fi
+  # The old check compared VERSION with Cargo.toml. The retrofit deleted
+  # VERSION, and no tool keeps the Cargo.toml version in step with the
+  # release tags, so that check is gone.
+  VERSION=$(release_label)
   echo "==> Deploying seeki v${VERSION}"
   echo "==> Building frontend..."
   (cd frontend && npm run build --silent)
