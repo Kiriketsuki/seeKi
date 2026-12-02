@@ -193,7 +193,7 @@
     font-size: var(--sk-font-size-body);
     cursor: pointer;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .select:focus {
@@ -231,7 +231,7 @@
     font-size: var(--sk-font-size-body);
     font-weight: 500;
     cursor: pointer;
-    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: opacity var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .save:hover:not(:disabled) {
@@ -306,7 +306,7 @@
     font: inherit;
     font-size: var(--sk-font-size-body);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background var(--sk-motion-control), color var(--sk-motion-control);
     white-space: nowrap;
   }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import type { WizardData, TablePreview } from '../lib/types';
 
   let {
@@ -200,7 +201,7 @@
 
   <!-- Actions -->
   <div class="actions">
-    <button class="btn-back" onclick={onBack} aria-label="Go back to connection setup">← Back</button>
+    <button class="btn-back" onclick={onBack} aria-label="Go back to connection setup"><Icon name="arrow-left" size={14} /> Back</button>
     <div class="right-actions">
       {#if selectedCount === 0}
         <span class="hint">
@@ -215,7 +216,7 @@
         disabled={selectedCount === 0}
         aria-label="Proceed to branding"
       >
-        Next →
+        Next <Icon name="arrow-right" size={14} />
       </button>
     </div>
   </div>
@@ -269,7 +270,7 @@
     border-radius: var(--sk-radius-sm);
     cursor: pointer;
     background: transparent;
-    transition: background 0.1s, border-color 0.1s;
+    transition: background var(--sk-motion-feedback), border-color var(--sk-motion-feedback);
   }
 
   /* teal hover = interaction */
@@ -316,7 +317,7 @@
     font-size: var(--sk-font-size-body);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background var(--sk-motion-control), color var(--sk-motion-control);
     white-space: nowrap;
   }
 
@@ -343,7 +344,7 @@
     color: var(--sk-text);
     font-family: var(--sk-font-ui);
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .search:focus {
@@ -361,7 +362,7 @@
     font-size: var(--sk-font-size-sm);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background var(--sk-motion-control), color var(--sk-motion-control);
   }
 
   .btn-bulk:hover { background: rgba(var(--marble-vein-rgb), 0.06); color: var(--sk-text); }
@@ -381,7 +382,7 @@
     padding: var(--sk-space-sm) var(--sk-space-md);
     cursor: pointer;
     border-bottom: 1px solid var(--sk-border-lighter);
-    transition: background 0.1s;
+    transition: background var(--sk-motion-feedback);
   }
 
   .table-row:last-child { border-bottom: none; }
@@ -435,7 +436,7 @@
     font-size: var(--sk-font-size-body);
     color: var(--sk-text);
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    transition: background var(--sk-motion-control), border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .btn-back:hover {
@@ -454,7 +455,7 @@
     font-size: var(--sk-font-size-md);
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: opacity var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
     box-shadow: var(--sk-shadow-accent);
   }
 

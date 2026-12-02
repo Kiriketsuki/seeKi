@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { Layers3, CalendarRange, Trophy, Sigma, GitCompareArrows, Sparkles } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { TableInfo, ViewTemplateId } from '../lib/types';
 
   type TemplateCard = {
     id: ViewTemplateId;
     title: string;
     description: string;
-    icon: typeof Layers3;
+    icon: string;
   };
 
   const cards: TemplateCard[] = [
@@ -14,37 +14,37 @@
       id: 'most-recent-per-group',
       title: 'Most recent per group',
       description: 'Keep one row per entity and pull the newest value for each one.',
-      icon: Layers3,
+      icon: 'layers',
     },
     {
       id: 'counts-per-day',
       title: 'Counts per day',
       description: 'Bucket a timestamp by day and count how many rows landed there.',
-      icon: CalendarRange,
+      icon: 'calendar',
     },
     {
       id: 'top-n-per-group',
       title: 'Top N per group',
       description: 'Rank rows inside each group and keep only the highest rows.',
-      icon: Trophy,
+      icon: 'trophy',
     },
     {
       id: 'totals-by-week',
       title: 'Totals by week',
       description: 'Bucket time by week and sum a numeric measure per bucket.',
-      icon: Sigma,
+      icon: 'sum',
     },
     {
       id: 'previous-row-delta',
       title: 'Previous-row delta',
       description: 'Compare this row to the previous row for the same entity.',
-      icon: GitCompareArrows,
+      icon: 'compare',
     },
     {
       id: 'scratch',
       title: 'Start from scratch',
       description: 'Build a view column by column from the grid.',
-      icon: Sparkles,
+      icon: 'spark',
     },
   ];
 
@@ -95,7 +95,7 @@
         onclick={() => onSelect(card.id)}
       >
         <span class="template-card__icon">
-          <card.icon size={18} />
+          <Icon name={card.icon} size={18} />
         </span>
         <span class="template-card__body">
           <strong>{card.title}</strong>
@@ -189,15 +189,14 @@
     padding: var(--sk-space-lg);
     text-align: left;
     transition:
-      transform 0.18s ease,
-      border-color 0.18s ease,
-      box-shadow 0.18s ease;
+      transform var(--sk-motion-panel) ease,
+      border-color var(--sk-motion-panel) ease,
+      box-shadow var(--sk-motion-panel) ease;
   }
 
   .template-card:hover {
     border-color: rgba(var(--sk-accent-active-rgb), 0.32);
     box-shadow: var(--sk-shadow-pop);
-    transform: translateY(-2px);
   }
 
   .template-card__icon {
@@ -210,6 +209,10 @@
     background: rgba(255, 255, 255, 0.76);
     color: var(--sk-accent-active-strong);
     flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .template-card:hover { transform: translateY(-2px); }
   }
 
   .template-card__body {
@@ -241,7 +244,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sk-space-sm);
-    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .secondary:hover:not(:disabled) {

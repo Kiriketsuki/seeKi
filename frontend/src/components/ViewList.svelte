@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Copy, MoreHorizontal, Pencil, Plus, Search, Trash2 } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { SavedViewSummary } from '../lib/types';
 
   let {
@@ -96,7 +96,7 @@
         disabled={disabled}
         data-testid="view-list-create"
       >
-        <Plus size={14} />
+        <Icon name="plus" size={14} />
         <span>Create</span>
       </button>
       <p class="section-subtitle">Saved joined and aggregated views</p>
@@ -104,7 +104,7 @@
   {/if}
 
   <label class="panel-search view-search" data-testid="view-list-search">
-    <Search size={14} />
+    <Icon name="search" size={14} />
     <input
       bind:value={search}
       class="panel-search-input view-search-input"
@@ -147,7 +147,7 @@
               disabled={disabled}
               data-testid={`view-actions-trigger-${view.id}`}
             >
-              <MoreHorizontal size={14} />
+              <Icon name="more" size={14} />
             </button>
             {#if openMenuFor === view.id}
               <div class="actions-menu" role="menu" data-testid={`view-actions-menu-${view.id}`}>
@@ -163,7 +163,7 @@
                   disabled={disabled}
                   data-testid={`view-actions-copy-${view.id}`}
                 >
-                  <Copy size={14} />
+                  <Icon name="copy" size={14} />
                   <span>Copy to edit</span>
                 </button>
                 <button
@@ -177,7 +177,7 @@
                   disabled={disabled}
                   data-testid={`view-actions-rename-${view.id}`}
                 >
-                  <Pencil size={14} />
+                  <Icon name="pencil" size={14} />
                   <span>Rename</span>
                 </button>
                 <button
@@ -191,7 +191,7 @@
                   disabled={disabled}
                   data-testid={`view-actions-delete-${view.id}`}
                 >
-                  <Trash2 size={14} />
+                  <Icon name="trash" size={14} />
                   <span>Delete</span>
                 </button>
               </div>
@@ -202,6 +202,7 @@
     </div>
   {:else if views.length === 0}
     <div class="empty-state empty-state--cta" data-testid="view-list-empty">
+      <Icon name="layers" size={18} />
       <p class="empty-state-text">No saved views yet.</p>
       <button
         type="button"
@@ -210,7 +211,7 @@
         disabled={disabled}
         data-testid="view-list-empty-create"
       >
-        <Plus size={14} />
+        <Icon name="plus" size={14} />
         <span>Create view</span>
       </button>
     </div>
@@ -411,7 +412,7 @@
   .actions-trigger {
     opacity: 0;
     transform: translateY(2px);
-    transition: opacity 120ms ease, transform 120ms ease;
+    transition: opacity var(--sk-motion-feedback) ease, transform var(--sk-motion-feedback) ease;
   }
 
   .view-row:hover .actions-trigger,
@@ -533,7 +534,7 @@
     justify-content: center;
     padding: var(--sk-space-lg);
     z-index: 1000;
-    animation: dialog-fade 120ms ease-out;
+    animation: dialog-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   .dialog-card {
@@ -543,7 +544,7 @@
     border-radius: var(--sk-radius-md);
     padding: var(--sk-space-lg);
     box-shadow: var(--sk-shadow-pop);
-    animation: dialog-pop 140ms ease-out;
+    animation: dialog-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .dialog-title {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CheckCircle, AlertCircle, Loader, Info } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { setupTestConnection } from '../lib/api';
   import type { WizardData, TestConnectionResult } from '../lib/types';
 
@@ -199,12 +199,12 @@
             </div>
           </div>
           <div class="info-banner warning">
-            <AlertCircle size={14} />
+            <Icon name="alert" size={14} />
             <span>Password-based SSH auth may not be supported on all servers.</span>
           </div>
         {:else if wizardData.ssh.auth_method === 'agent'}
           <div class="info-banner info">
-            <Info size={14} />
+            <Icon name="info" size={14} />
             <span>Will use <code>SSH_AUTH_SOCK</code> agent socket.</span>
           </div>
         {/if}
@@ -221,7 +221,7 @@
       aria-label="Test database connection"
     >
       {#if testState === 'loading'}
-        <Loader size={14} class="spin" />
+        <Icon name="loader" size={14} class="spin" />
         Testing…
       {:else}
         Test Connection
@@ -230,12 +230,12 @@
 
     {#if testState === 'success'}
       <span class="test-ok">
-        <CheckCircle size={14} />
+        <Icon name="success" size={14} />
         Connected — {testResult?.tables?.length ?? 0} tables found
       </span>
     {:else if testState === 'error'}
       <span class="test-err">
-        <AlertCircle size={14} />
+        <Icon name="alert" size={14} />
         {testError}
       </span>
     {/if}
@@ -249,7 +249,7 @@
       disabled={testState !== 'success'}
       aria-label="Proceed to table selection"
     >
-      Next →
+      Next <Icon name="arrow-right" size={14} />
     </button>
     {#if testState !== 'success'}
       <span class="next-hint">Test your connection first</span>
@@ -280,7 +280,7 @@
     font-size: var(--sk-font-size-body);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background var(--sk-motion-control), color var(--sk-motion-control);
   }
 
   /* sk-mode-tab.active */
@@ -309,7 +309,7 @@
     color: var(--sk-text);
     font-family: var(--sk-font-ui);
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .field input:focus, .field select:focus {
@@ -430,7 +430,7 @@
     font-weight: 500;
     color: var(--sk-text);
     cursor: pointer;
-    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+    transition: background var(--sk-motion-control), box-shadow var(--sk-motion-control), border-color var(--sk-motion-control);
   }
 
   .btn-test:hover:not(:disabled) {
@@ -469,7 +469,7 @@
     font-size: var(--sk-font-size-md);
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: opacity var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
     box-shadow: var(--sk-shadow-accent);
   }
 
@@ -478,7 +478,7 @@
 
   .next-hint { font-size: var(--sk-font-size-sm); color: var(--sk-muted); }
 
-  :global(.spin) { animation: spin 1s linear infinite; }
+  :global(.spin) { animation: spin var(--sk-motion-spin) linear infinite; }
 
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>

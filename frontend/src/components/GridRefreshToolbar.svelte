@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { RefreshCw } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { GRID_REFRESH_INTERVALS } from '../lib/constants';
   import type { GridRefreshInterval } from '../lib/stores';
 
@@ -39,7 +39,7 @@
     data-testid="grid-refresh-now"
   >
     <span class:spin={refreshing}>
-      <RefreshCw size={14} />
+      <Icon name="refresh" size={14} />
     </span>
     <span>{refreshing ? 'Refreshing…' : 'Refresh now'}</span>
   </button>
@@ -134,7 +134,7 @@
   }
 
   .spin {
-    animation: spin 1s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .grid-refresh-toolbar.is-disabled,

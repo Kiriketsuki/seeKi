@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Loader, AlertCircle } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { setupSaveConfig, getStatus } from '../lib/api';
   import type { WizardData } from '../lib/types';
 
@@ -99,7 +99,7 @@
 <div class="step">
   {#if saveState === 'error'}
     <div class="error-banner" role="alert">
-      <AlertCircle size={16} />
+      <Icon name="alert" size={16} />
       <div class="error-content">
         <span class="error-msg">{saveError}</span>
         <button
@@ -107,7 +107,7 @@
           onclick={() => onGoToStep(1)}
           aria-label="Go back to connection setup"
         >
-          ← Fix connection settings
+          <Icon name="arrow-left" size={14} /> Fix connection settings
         </button>
       </div>
     </div>
@@ -164,7 +164,7 @@
       disabled={saveState === 'saving' || saveState === 'polling'}
       aria-label="Go back to branding"
     >
-      ← Back
+      <Icon name="arrow-left" size={14} /> Back
     </button>
     <button
       class="btn-save"
@@ -173,7 +173,7 @@
       aria-label="Save configuration and open app"
     >
       {#if saveState === 'saving' || saveState === 'polling'}
-        <Loader size={14} class="spin" />
+        <Icon name="loader" size={14} class="spin" />
         {saveState === 'polling' ? 'Starting up…' : 'Saving…'}
       {:else}
         Save & Open
@@ -208,7 +208,7 @@
     font-size: var(--sk-font-size-sm);
     color: var(--sk-danger);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background var(--sk-motion-control);
   }
 
   .btn-go-back:hover { background: rgba(var(--sk-danger-rgb), 0.16); }
@@ -272,7 +272,7 @@
     font-size: var(--sk-font-size-body);
     color: var(--sk-text);
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    transition: background var(--sk-motion-control), border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   .btn-back:hover:not(:disabled) {
@@ -296,13 +296,13 @@
     font-size: var(--sk-font-size-md);
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: opacity var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
     box-shadow: var(--sk-shadow-accent);
   }
 
   .btn-save:hover:not(:disabled) { opacity: 0.92; }
   .btn-save:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 
-  :global(.spin) { animation: spin 1s linear infinite; }
+  :global(.spin) { animation: spin var(--sk-motion-spin) linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>

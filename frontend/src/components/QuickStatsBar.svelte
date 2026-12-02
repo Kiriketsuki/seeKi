@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Sigma, TextCursorInput } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { buildQuickStatsSnapshot } from '../lib/stores';
   import type { ColumnInfo } from '../lib/types';
 
@@ -39,7 +39,7 @@
 <div class="quick-stats-bar" data-testid="quick-stats-bar">
   <div class="stat-chip stat-chip--primary" data-testid="quick-stat-total-rows">
     <div class="stat-chip__icon">
-      <Sigma size={14} />
+      <Icon name="sum" size={14} />
     </div>
     <div class="stat-chip__body">
       <span class="stat-chip__eyebrow">Filtered rows</span>
@@ -68,7 +68,7 @@
       data-testid={`quick-stat-text-${snapshot.focusedTextColumn.columnName}`}
     >
       <div class="stat-chip__icon">
-        <TextCursorInput size={14} />
+        <Icon name="text" size={14} />
       </div>
       <div class="stat-chip__body">
         <span class="stat-chip__eyebrow">{snapshot.focusedTextColumn.label}</span>

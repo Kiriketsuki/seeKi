@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { ColumnInfo } from '../lib/types';
   import { formatCellValue, getColumnDisplayName } from '../lib/data-grid';
   import { isSensitiveColumn } from '../lib/sensitive-columns';
@@ -55,7 +55,7 @@
           <h3>{title}</h3>
         </div>
         <button type="button" class="peek-panel__close" aria-label="Close preview" onclick={onClose}>
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -119,7 +119,7 @@
     background: rgba(var(--sk-ink-rgb), 0.3);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
-    animation: sk-fade-in 140ms ease-out;
+    animation: sk-fade-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .peek-panel {
@@ -135,7 +135,7 @@
     -webkit-backdrop-filter: blur(18px);
     box-shadow: var(--sk-shadow-pop);
     padding: var(--sk-space-xl);
-    animation: sk-peek-slide-in 160ms ease-out;
+    animation: sk-peek-slide-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   @keyframes sk-peek-slide-in {
@@ -220,7 +220,7 @@
     border-radius: 50%;
     border: 2px solid rgba(var(--sk-accent-active-rgb), 0.25);
     border-top-color: var(--sk-accent-active);
-    animation: sk-spin 0.7s linear infinite;
+    animation: sk-spin var(--sk-motion-spin) linear infinite;
   }
 
   @keyframes sk-spin {

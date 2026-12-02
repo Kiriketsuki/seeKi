@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Filter, Layers3, Save, X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { TableInfo } from '../lib/types';
 
   export type BuilderOption = {
@@ -78,7 +78,7 @@
     <div class="builder-pills">
       {#if templateLabel}
         <span class="pill pill--accent">
-          <Layers3 size={14} />
+          <Icon name="layers" size={14} />
           <span>{templateLabel}</span>
         </span>
       {/if}
@@ -153,15 +153,15 @@
 
   <div class="builder-topbar__cluster builder-topbar__cluster--actions">
     <button type="button" class="secondary" data-testid="view-builder-filters" onclick={onToggleFilters}>
-      <Filter size={14} />
+      <Icon name="filter" size={14} />
       <span>Filters{filterCount > 0 ? ` (${filterCount})` : ''}</span>
     </button>
     <button type="button" class="secondary" onclick={onCancel}>
-      <X size={14} />
+      <Icon name="close" size={14} />
       <span>Cancel</span>
     </button>
     <button type="button" class="primary" data-testid="view-builder-save" disabled={saving} onclick={onSave}>
-      <Save size={14} />
+      <Icon name="save" size={14} />
       <span>{saving ? 'Saving…' : 'Save'}</span>
     </button>
   </div>
@@ -288,7 +288,7 @@
     font-weight: 500;
     padding: var(--sk-space-sm) var(--sk-space-md);
     white-space: nowrap;
-    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
   }
 
   .toggle-chip {

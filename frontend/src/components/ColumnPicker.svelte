@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronLeft, ChevronRight, X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import { fetchColumnSamples, fetchColumns } from '../lib/api';
   import { hopBadgeLabel } from '../lib/fk-columns';
   import type { ColumnInfo, TableInfo, ViewColumn, ViewDerivedColumn, ViewSourceRef } from '../lib/types';
@@ -486,7 +486,7 @@
           <p>Move through the steps, then save the output back into the header row.</p>
         </div>
         <button type="button" class="icon-btn" aria-label="Close column picker" onclick={onClose}>
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -689,13 +689,13 @@
         <button type="button" class="secondary" onclick={onClose}>Cancel</button>
         <div class="picker__footer-right">
           <button type="button" class="secondary" onclick={() => goToStep(Math.max(1, step - 1))} disabled={step === 1}>
-            <ChevronLeft size={14} />
+            <Icon name="chevron-left" size={14} />
             <span>Back</span>
           </button>
           {#if step < 4}
             <button type="button" class="primary" onclick={() => goToStep(step + 1)} disabled={!validateStep(step)}>
               <span>Next</span>
-              <ChevronRight size={14} />
+              <Icon name="chevron-right" size={14} />
             </button>
           {:else}
             <button type="button" class="primary" data-testid="view-column-picker-save" onclick={handleSave}>
@@ -720,7 +720,7 @@
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     padding: var(--sk-space-lg);
-    animation: sk-fade-in 140ms ease-out;
+    animation: sk-fade-in var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .picker {
@@ -799,7 +799,7 @@
     color: var(--sk-text);
     cursor: pointer;
     padding: var(--sk-space-sm) var(--sk-space-md);
-    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    transition: background var(--sk-motion-feedback) ease, border-color var(--sk-motion-feedback) ease, color var(--sk-motion-feedback) ease;
   }
 
   .step-pill.active,
@@ -872,7 +872,7 @@
     font-size: var(--sk-font-size-body);
     padding: var(--sk-space-sm) var(--sk-space-md);
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .field select:focus,
@@ -933,7 +933,7 @@
     color: var(--sk-text);
     cursor: pointer;
     padding: var(--sk-space-md);
-    transition: border-color 0.12s ease, background 0.12s ease;
+    transition: border-color var(--sk-motion-feedback) ease, background var(--sk-motion-feedback) ease;
   }
 
   .operation-chip strong {
@@ -971,7 +971,7 @@
     border-radius: var(--sk-radius-md);
     cursor: pointer;
     padding: var(--sk-space-sm) var(--sk-space-md);
-    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease;
   }
 
   .icon-btn {

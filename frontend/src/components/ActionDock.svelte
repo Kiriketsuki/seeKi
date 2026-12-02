@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Download, Filter, LayoutGrid, Search, X } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import ColumnDropdown from './ColumnDropdown.svelte';
   import type { ColumnInfo, SortState } from '../lib/types';
 
@@ -162,7 +162,7 @@
       {#if searchVisible}
         <div id="dock-search-panel" class="dock-panel dock-panel--search" role="region" aria-label="Search rows">
           <div class="search-box">
-            <Search size={14} />
+            <Icon name="search" size={14} />
             <input
               bind:this={searchInputNode}
               type="text"
@@ -181,7 +181,7 @@
               disabled={controlsDisabled || searchQuery.length === 0}
               onclick={() => onSearchClear?.()}
             >
-              <X size={14} />
+              <Icon name="close" size={14} />
             </button>
           </div>
         </div>
@@ -216,7 +216,7 @@
         onfocus={() => { activeButtonIndex = 0; }}
         onclick={() => onToggleSearch?.()}
       >
-        <Search size={16} />
+        <Icon name="search" size={16} />
         <span>Search</span>
       </button>
 
@@ -236,7 +236,7 @@
         onclick={() => onToggleFilters?.()}
       >
         <span class="icon-stack">
-          <Filter size={16} />
+          <Icon name="filter" size={16} />
           {#if activeFilterCount > 0}
             <span class="badge">{activeFilterCount}</span>
           {/if}
@@ -260,7 +260,7 @@
         onclick={() => onToggleColumns?.()}
       >
         <span class="icon-stack">
-          <LayoutGrid size={16} />
+          <Icon name="layout-grid" size={16} />
           {#if hiddenColumnCount > 0}
             <span class="badge badge--neutral">{hiddenColumnCount}</span>
           {/if}
@@ -273,7 +273,7 @@
            would block legitimate exports without any functional benefit. -->
       <button
         type="button"
-        class="dock-button dock-button--export"
+        class="icon-trigger dock-button dock-button--export"
         class:active={false}
         data-action="export"
         aria-label={hasTable ? 'Export CSV' : 'Export CSV (select a table first)'}
@@ -284,7 +284,7 @@
         onfocus={() => { activeButtonIndex = 3; }}
         onclick={() => onExport?.()}
       >
-        <Download size={16} />
+        <Icon name="csv" size={16} />
         <span>Export</span>
       </button>
     </div>
@@ -318,10 +318,10 @@
     overflow: hidden;
     pointer-events: auto;
     transition:
-      grid-template-rows 0.18s ease,
-      box-shadow 0.18s ease,
-      border-color 0.18s ease,
-      transform 0.12s ease;
+      grid-template-rows var(--sk-motion-panel) ease,
+      box-shadow var(--sk-motion-panel) ease,
+      border-color var(--sk-motion-panel) ease,
+      transform var(--sk-motion-feedback) ease;
   }
 
   .dock-surface.panel-open {
@@ -340,7 +340,7 @@
     /* sit above sk-material ::before texture and ::after sheen layers */
     position: relative;
     z-index: 1;
-    transition: opacity 0.16s ease;
+    transition: opacity var(--sk-motion-control) ease;
   }
 
   .dock-panels.panel-open {
@@ -441,10 +441,10 @@
     font-weight: 500;
     cursor: pointer;
     transition:
-      background 0.16s ease,
-      color 0.16s ease,
-      border-color 0.16s ease,
-      box-shadow 0.16s ease;
+      background var(--sk-motion-control) ease,
+      color var(--sk-motion-control) ease,
+      border-color var(--sk-motion-control) ease,
+      box-shadow var(--sk-motion-control) ease;
   }
 
   /* hover: white-glass lift + teal hairline border */

@@ -144,7 +144,7 @@
     border: none;
     background: rgba(var(--marble-vein-rgb), 0.15);
     padding: 0;
-    transition: background 0.2s, transform 0.2s, width 0.2s;
+    transition: background var(--sk-motion-panel), transform var(--sk-motion-panel), width var(--sk-motion-panel);
     cursor: default;
   }
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Check, Square } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { ColumnInfo } from '../lib/types';
 
   let {
@@ -52,9 +52,9 @@
       >
         <span class="checkbox" aria-hidden="true">
           {#if isVisible(column)}
-            <Check size={12} />
+            <Icon name="check" size={12} />
           {:else}
-            <Square size={12} />
+            <Icon name="square" size={12} />
           {/if}
         </span>
         <span class="column-label">{column.display_name || column.name}</span>

@@ -1,8 +1,5 @@
 <script lang="ts">
-  import {
-    X, RefreshCw, Download, RotateCcw, Upload,
-    CircleCheck, AlertCircle,
-  } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
   import type { UpdateStatus, VersionInfo, WipUploadResult } from '../lib/types';
   import {
     fetchVersion, fetchUpdateStatus, checkForUpdates,
@@ -290,7 +287,7 @@
       <div class="panel-header">
         <h2 class="panel-title">Settings</h2>
         <button class="close-btn" onclick={close} aria-label="Close settings">
-          <X size={16} />
+          <Icon name="close" size={16} />
         </button>
       </div>
 
@@ -305,19 +302,19 @@
           <!-- ── Error / Success banners ── -->
           {#if errorMsg}
             <div class="banner banner-error">
-              <AlertCircle size={14} />
+              <Icon name="alert" size={14} />
               <span>{errorMsg}</span>
               <button class="banner-dismiss" onclick={() => errorMsg = null}>
-                <X size={12} />
+                <Icon name="close" size={12} />
               </button>
             </div>
           {/if}
           {#if successMsg}
             <div class="banner banner-success">
-              <CircleCheck size={14} />
+              <Icon name="success" size={14} />
               <span>{successMsg}</span>
               <button class="banner-dismiss" onclick={() => successMsg = null}>
-                <X size={12} />
+                <Icon name="close" size={12} />
               </button>
             </div>
           {/if}
@@ -380,12 +377,12 @@
             <div class="status-row">
               {#if updateAvailable}
                 <span class="status-badge badge-update">
-                  <AlertCircle size={12} />
+                  <Icon name="alert" size={12} />
                   Update available
                 </span>
               {:else}
                 <span class="status-badge badge-ok">
-                  <CircleCheck size={12} />
+                  <Icon name="success" size={12} />
                   Up to date
                 </span>
               {/if}
@@ -398,17 +395,17 @@
                 onclick={handleCheck}
                 disabled={checking}
               >
-                <RefreshCw size={14} class={checking ? 'spin' : ''} />
+                <Icon name="refresh" size={14} class={checking ? 'spin' : ''} />
                 {checking ? 'Checking...' : 'Check for updates'}
               </button>
 
               {#if updateAvailable}
                 <button
-                  class="btn btn-accent"
+                  class="icon-trigger btn btn-accent"
                   onclick={() => confirmAction = 'install'}
                   disabled={applying}
                 >
-                  <Download size={14} />
+                  <Icon name="download" size={14} />
                   {applying ? 'Installing...' : 'Install update'}
                 </button>
               {/if}
@@ -419,7 +416,7 @@
                 disabled={!previousExists || rollingBack}
                 title={previousExists ? 'Roll back to previous version' : 'No previous version available'}
               >
-                <RotateCcw size={14} />
+                <Icon name="undo" size={14} />
                 {rollingBack ? 'Rolling back...' : 'Rollback'}
               </button>
             </div>
@@ -466,7 +463,7 @@
                 <div class="loading-spinner small"></div>
                 <span class="drop-text">Uploading...</span>
               {:else}
-                <Upload size={20} />
+                <Icon name="upload" size={20} />
                 <span class="drop-text">Drop binary here or click to browse</span>
               {/if}
             </div>
@@ -488,11 +485,11 @@
                   <span class="info-value">{formatBytes(wipResult.size)}</span>
                 </div>
                 <button
-                  class="btn btn-accent"
+                  class="icon-trigger btn btn-accent"
                   onclick={() => confirmAction = 'wip'}
                   disabled={applying}
                 >
-                  <Download size={14} />
+                  <Icon name="download" size={14} />
                   Apply WIP
                 </button>
               </div>
@@ -529,7 +526,7 @@
     -webkit-backdrop-filter: var(--sk-glass-sidebar-blur);
     border-left: 1px solid var(--sk-border);
     box-shadow: -4px 0 24px rgba(var(--marble-vein-rgb), 0.06);
-    animation: slide-in 0.2s ease-out;
+    animation: slide-in var(--sk-motion-panel) var(--sk-motion-enter);
   }
 
   @keyframes slide-in {
@@ -565,7 +562,7 @@
     background: var(--sk-glass-button);
     color: var(--sk-muted);
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease;
   }
 
   .close-btn:hover {
@@ -787,7 +784,7 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
     white-space: nowrap;
   }
 
@@ -873,7 +870,7 @@
     background: rgba(var(--marble-vein-rgb), 0.18);
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.2s ease;
+    transition: background var(--sk-motion-panel) ease;
     padding: 3px;
   }
 
@@ -894,7 +891,7 @@
     border-radius: var(--sk-radius-pill);
     background: white;
     box-shadow: 0 1px 3px rgba(var(--marble-vein-rgb), 0.2);
-    transition: transform 0.2s ease;
+    transition: transform var(--sk-motion-panel) ease;
   }
 
   .channel-toggle.active .toggle-thumb {
@@ -914,7 +911,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     background: rgba(255, 255, 255, 0.45);
-    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    transition: border-color var(--sk-motion-control) ease, background var(--sk-motion-control) ease, color var(--sk-motion-control) ease;
   }
 
   .drop-zone:hover,
@@ -962,7 +959,7 @@
     border: 2px solid rgba(var(--marble-vein-rgb), 0.1);
     border-top-color: var(--sk-accent-active);
     border-radius: 50%;
-    animation: spin 0.6s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .loading-spinner.small {
@@ -975,6 +972,6 @@
   }
 
   :global(.spin) {
-    animation: spin 0.8s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 </style>

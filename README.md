@@ -297,7 +297,7 @@ SeeKi uses:
 - [Rust](https://www.rust-lang.org/) + [axum](https://github.com/tokio-rs/axum) + [sqlx](https://github.com/launchbadge/sqlx)
 - [Svelte 5](https://svelte.dev/) + [Vite](https://vitejs.dev/)
 - [RevoGrid](https://revolist.github.io/revogrid/) for virtual scrolling data grids
-- [Lucide](https://lucide.dev/) for SVG icons
+- seeKi uses custom kiconmaker interface icons.
 
 ---
 

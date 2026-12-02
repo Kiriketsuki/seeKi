@@ -1,13 +1,5 @@
 <script lang="ts">
-  import {
-    AlertCircle,
-    CircleCheck,
-    Download,
-    RefreshCw,
-    RotateCcw,
-    Upload,
-    X,
-  } from 'lucide-svelte';
+  import Icon from '../Icon.svelte';
   import PanelFrame from './PanelFrame.svelte';
   import {
     applyUpdate,
@@ -359,20 +351,20 @@
   {:else}
     {#if errorMsg}
       <div class="banner banner-error">
-        <AlertCircle size={14} />
+        <Icon name="alert" size={14} />
         <span>{errorMsg}</span>
         <button class="banner-dismiss" type="button" onclick={() => (errorMsg = null)} aria-label="Dismiss error">
-          <X size={12} />
+          <Icon name="close" size={12} />
         </button>
       </div>
     {/if}
 
     {#if successMsg}
       <div class="banner banner-success">
-        <CircleCheck size={14} />
+        <Icon name="success" size={14} />
         <span>{successMsg}</span>
         <button class="banner-dismiss" type="button" onclick={() => (successMsg = null)} aria-label="Dismiss success message">
-          <X size={12} />
+          <Icon name="close" size={12} />
         </button>
       </div>
     {/if}
@@ -440,17 +432,17 @@
     <div class="status-pill-row">
       {#if updateAvailable}
         <span class="status-pill status-pill--warning">
-          <AlertCircle size={12} />
+          <Icon name="alert" size={12} />
           Update available
         </span>
       {:else if latestKnown}
         <span class="status-pill status-pill--ok">
-          <CircleCheck size={12} />
+          <Icon name="success" size={12} />
           Up to date
         </span>
       {:else}
         <span class="status-pill status-pill--unknown">
-          <AlertCircle size={12} />
+          <Icon name="alert" size={12} />
           Update status unknown
         </span>
       {/if}
@@ -511,23 +503,23 @@
     <div class="actions">
       <button class="btn btn-secondary" type="button" onclick={handleCheck} disabled={checking}>
         <span class:spin={checking}>
-          <RefreshCw size={14} />
+          <Icon name="refresh" size={14} />
         </span>
         {checking ? 'Checking…' : 'Check for updates'}
       </button>
       <button
-        class="btn"
+        class="icon-trigger btn"
         class:btn-accent={installEnabled}
         class:btn-secondary={!installEnabled}
         type="button"
         onclick={() => (confirmAction = 'install')}
         disabled={!installEnabled}
       >
-        <Download size={14} />
+        <Icon name="download" size={14} />
         {applying ? 'Installing…' : 'Install update'}
       </button>
       <button class="btn btn-secondary" type="button" onclick={() => (confirmAction = 'rollback')} disabled={!previousExists || rollingBack}>
-        <RotateCcw size={14} />
+        <Icon name="undo" size={14} />
         {rollingBack ? 'Rolling back…' : 'Rollback'}
       </button>
     </div>
@@ -567,7 +559,7 @@
           <div class="loading-spinner small"></div>
           <span>Uploading…</span>
         {:else}
-          <Upload size={18} />
+          <Icon name="upload" size={18} />
           <span>Drop a binary here or click to browse</span>
         {/if}
       </div>
@@ -583,8 +575,8 @@
             <span>Size</span>
             <strong>{formatBytes(wipResult.size)}</strong>
           </div>
-          <button class="btn btn-accent" type="button" onclick={() => (confirmAction = 'wip')} disabled={applying}>
-            <Download size={14} />
+          <button class="icon-trigger btn btn-accent" type="button" onclick={() => (confirmAction = 'wip')} disabled={applying}>
+            <Icon name="download" size={14} />
             Apply WIP
           </button>
         </div>
@@ -691,7 +683,7 @@
     align-items: center;
     justify-content: center;
     padding: var(--sk-space-lg);
-    animation: confirm-fade 120ms ease-out;
+    animation: confirm-fade var(--sk-motion-feedback) var(--sk-motion-enter);
   }
 
   /* sk-confirm-modal */
@@ -700,7 +692,7 @@
     width: 100%;
     background: rgba(255, 255, 255, 0.97);
     box-shadow: var(--sk-shadow-pop);
-    animation: confirm-pop 140ms ease-out;
+    animation: confirm-pop var(--sk-motion-control) var(--sk-motion-enter);
   }
 
   .confirm-card,
@@ -827,7 +819,7 @@
     padding: 0 var(--sk-space-md);
     font: inherit;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color var(--sk-motion-control), box-shadow var(--sk-motion-control);
   }
 
   select:focus {
@@ -844,7 +836,7 @@
     background: rgba(var(--marble-vein-rgb), 0.18);
     padding: 3px;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background var(--sk-motion-control) ease;
     flex-shrink: 0;
   }
 
@@ -866,7 +858,7 @@
     background: white;
     box-shadow: 0 1px 3px rgba(var(--marble-vein-rgb), 0.2);
     transform: translateX(0);
-    transition: transform 0.15s ease;
+    transition: transform var(--sk-motion-control) ease;
   }
 
   .toggle--active .toggle-thumb {
@@ -885,7 +877,7 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background var(--sk-motion-control) ease, box-shadow var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, opacity var(--sk-motion-control) ease;
     white-space: nowrap;
   }
 
@@ -1001,7 +993,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     background: rgba(255, 255, 255, 0.45);
-    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    transition: border-color var(--sk-motion-control), background var(--sk-motion-control), color var(--sk-motion-control);
   }
 
   .drop-zone:hover {
@@ -1051,7 +1043,7 @@
     border: 3px solid rgba(var(--marble-vein-rgb), 0.1);
     border-top-color: var(--sk-accent-active);
     border-radius: var(--sk-radius-pill);
-    animation: spin 0.9s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   .loading-spinner.small {
@@ -1061,7 +1053,7 @@
   }
 
   .spin {
-    animation: spin 0.9s linear infinite;
+    animation: spin var(--sk-motion-spin) linear infinite;
   }
 
   @keyframes spin {

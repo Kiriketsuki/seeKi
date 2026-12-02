@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Settings } from 'lucide-svelte';
+  import Icon from './Icon.svelte';
 
   let {
     updateAvailable = false,
@@ -11,7 +11,7 @@
 </script>
 
 <button class="gear-btn" {onclick} aria-label="Settings">
-  <Settings size={16} />
+  <Icon name="settings" size={16} />
   {#if updateAvailable}
     <span class="badge" aria-label="Update available"></span>
   {/if}
@@ -33,7 +33,7 @@
     color: var(--sk-muted);
     cursor: pointer;
     flex-shrink: 0;
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: color var(--sk-motion-control) ease, border-color var(--sk-motion-control) ease, background var(--sk-motion-control) ease;
   }
 
   .gear-btn:hover {
@@ -51,7 +51,7 @@
     background: var(--sk-accent-count);
     border-radius: 50%;
     border: 1.5px solid var(--sk-bg);
-    animation: badge-pulse 2s ease-in-out infinite;
+    animation: badge-pulse var(--sk-motion-pulse) ease-in-out infinite;
   }
 
   @keyframes badge-pulse {

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
+  import { iconMarkup } from "../lib/icons";
   import {
     RevoGrid,
     type CellTemplateProp,
@@ -270,25 +272,7 @@
                     'aria-label': `Linked to ${fkBadge.target.display_name}`,
                   },
                   [
-                    h(
-                      'svg',
-                      {
-                        width: '12',
-                        height: '12',
-                        viewBox: '0 0 24 24',
-                        fill: 'none',
-                        stroke: 'currentColor',
-                        'stroke-width': '2',
-                        'stroke-linecap': 'round',
-                        'stroke-linejoin': 'round',
-                        'aria-hidden': 'true',
-                      },
-                      [
-                        // lucide link
-                        h('path', { d: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' }),
-                        h('path', { d: 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' }),
-                      ]
-                    ),
+                    h('span', { innerHTML: iconMarkup('link', 12) }),
                   ]
                 )
               : null,
@@ -307,7 +291,7 @@
                     ...(sortAriaLabel ? { 'aria-label': sortAriaLabel, title: sortAriaLabel } : {}),
                   },
                   [
-                    h('span', { 'aria-hidden': 'true' }, activeOrder === 'asc' ? '↑' : '↓'),
+                    h('span', { innerHTML: iconMarkup(activeOrder === 'asc' ? 'arrow-up' : 'arrow-down', 12) }),
                     sortRank != null && sortState.length > 1
                       ? h(
                           'sup',
@@ -432,19 +416,6 @@
       const rowIndex = (props as CellTemplateProp & { rowIndex?: number }).rowIndex ?? 0;
       const prop = String(props.prop);
       const revealed = revealedCells.has(cellRevealKey(rowIndex, prop));
-      const eyePaths = revealed
-        ? [
-            // lucide eye-off
-            h('path', { d: 'M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49' }),
-            h('path', { d: 'M14.084 14.158a3 3 0 0 1-4.242-4.242' }),
-            h('path', { d: 'M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143' }),
-            h('path', { d: 'm2 2 20 20' }),
-          ]
-        : [
-            // lucide eye
-            h('path', { d: 'M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0' }),
-            h('circle', { cx: '12', cy: '12', r: '3' }),
-          ];
       return h(
         'div',
         { class: { 'sk-grid-cell': true, 'sk-grid-cell--sensitive': true } },
@@ -471,21 +442,7 @@
               },
             },
             [
-              h(
-                'svg',
-                {
-                  width: '15',
-                  height: '15',
-                  viewBox: '0 0 24 24',
-                  fill: 'none',
-                  stroke: 'currentColor',
-                  'stroke-width': '2',
-                  'stroke-linecap': 'round',
-                  'stroke-linejoin': 'round',
-                  'aria-hidden': 'true',
-                },
-                eyePaths
-              ),
+              h('span', { innerHTML: iconMarkup(revealed ? 'eye-off' : 'eye', 15) }),
             ]
           ),
         ]
@@ -603,26 +560,7 @@
             },
           },
           [
-            h(
-              'svg',
-              {
-                width: '14',
-                height: '14',
-                viewBox: '0 0 24 24',
-                fill: 'none',
-                stroke: 'currentColor',
-                'stroke-width': '2',
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round',
-                'aria-hidden': 'true',
-              },
-              [
-                // lucide info
-                h('circle', { cx: '12', cy: '12', r: '10' }),
-                h('path', { d: 'M12 16v-4' }),
-                h('path', { d: 'M12 8h.01' }),
-              ]
-            ),
+            h('span', { innerHTML: iconMarkup('info', 14) }),
           ]
         ),
       ]
@@ -677,6 +615,7 @@
   />
   {#if columns.length > 0 && rows.length === 0}
     <div class="grid-empty" role="status">
+      <Icon name="empty-table" size={16} />
       <span class="grid-empty__text">No rows</span>
     </div>
   {/if}
@@ -1074,7 +1013,7 @@
     color: var(--sk-ink-muted);
     cursor: pointer;
     opacity: 0.5;
-    transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+    transition: opacity var(--sk-motion-feedback) ease, background var(--sk-motion-feedback) ease, color var(--sk-motion-feedback) ease;
   }
 
   .grid-card :global(.rgCell:hover .sk-cell-reveal),
@@ -1135,7 +1074,7 @@
       rgba(var(--sk-ink-rgb), 0.06) 75%
     );
     background-size: 200% 100%;
-    animation: sk-shimmer 1.4s ease-in-out infinite;
+    animation: sk-shimmer var(--sk-motion-shimmer) ease-in-out infinite;
   }
 
   @keyframes sk-shimmer {
