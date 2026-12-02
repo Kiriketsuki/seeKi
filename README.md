@@ -10,7 +10,7 @@
 ![Rust](https://img.shields.io/badge/Rust-2024_edition-orange?logo=rust)
 [![Docs](https://img.shields.io/badge/docs-GitHub_Pages-blue?logo=github)](https://kiriketsuki.github.io/seeKi/)
 
-**A read-only, spreadsheet-like database viewer for people who don't speak SQL.**
+**A read-only, spreadsheet-like database viewer for people who do not speak SQL.**
 
 SeeKi connects to your PostgreSQL database and presents it as a clean, searchable, filterable grid -- no SQL knowledge required. Point it at a connection string, pick the tables you want to expose, and share the URL with your team.
 
@@ -20,9 +20,9 @@ Built as a single Rust binary with an embedded frontend. No runtime dependencies
 
 ## Why SeeKi?
 
-Every team has people who need to look at database data but shouldn't need to learn SQL or wrestle with DBeaver. Analysts generating reports. Engineers checking vehicle telemetry. Ops staff looking up customer records.
+Every team has people who need to look at database data but should not need to learn SQL or wrestle with DBeaver. Analysts generating reports. Engineers checking vehicle telemetry. Ops staff looking up customer records.
 
-Existing tools are either too complex (DBeaver, Adminer), too heavy (NocoDB, Metabase), or don't connect to your database (Datasette requires SQLite conversion). SeeKi fills the gap: **lightweight, read-only, spreadsheet-like, zero-config**.
+Existing tools are either too complex (DBeaver, Adminer), too heavy (NocoDB, Metabase), or do not connect to your database (Datasette requires SQLite conversion). SeeKi fills the gap: **lightweight, read-only, spreadsheet-like, zero-config**.
 
 | | SeeKi | DBeaver | NocoDB | Datasette |
 |:--|:------|:--------|:-------|:----------|
@@ -40,11 +40,11 @@ Existing tools are either too complex (DBeaver, Adminer), too heavy (NocoDB, Met
 - **Click-to-sort** -- click any column header to sort ascending, descending, or reset
 - **Global search** -- search across all text columns in the current table
 - **Per-column filters** -- filter individual columns directly from the header
-- **Custom views** -- build joined and aggregated views across related tables visually; no SQL required
-- **Column visibility** -- hide columns you don't need; preferences persist across sessions
+- **Custom views** -- build joined and aggregated views across related tables visually. No SQL required
+- **Column visibility** -- hide columns you do not need. Preferences persist across sessions
 - **CSV export** -- export the current filtered/sorted view with friendly column names
 - **Friendly formatting** -- timestamps become "Apr 7, 3:58 PM", booleans become checkboxes, NULLs are visually distinct
-- **Smart column names** -- `supervisor_id` becomes "Supervisor" automatically; override in config
+- **Smart column names** -- `supervisor_id` becomes "Supervisor" automatically. Override it in config
 - **Setup wizard** -- first-run browser wizard: paste connection string, pick tables, set branding
 - **Custom branding** -- your app title, your subtitle, your tool (with "Powered by SeeKi" attribution)
 
@@ -99,13 +99,13 @@ The in-app updater currently supports these release platforms:
 - macOS Intel via `seeki-x86_64-darwin`
 - macOS Apple Silicon via `seeki-aarch64-darwin`
 
-Stable releases are published from the `release` branch. Prerelease builds are published automatically from `task/*`, `feature/*`, `bug/*`, and `hotfix/*` branches, and can also be produced with `workflow_dispatch`. Those prerelease tags are derived from the checked-out workspace version in CI and are not committed back to the source branch.
+A person makes a release from `main`. They run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run` and push the calver tag that it prints. The `Release` workflow then makes the GitHub Release, and the `Release Assets` workflow builds the binaries and attaches them. The binary reads its version from the nearest calver release tag at build time.
 
 Each binary ships with a matching `.sha256` sidecar. The updater expects that exact naming convention when verifying downloads before swap/apply.
 
 ### macOS quarantine workaround
 
-SeeKi's macOS binaries are currently unsigned. If Gatekeeper blocks the downloaded binary, remove the quarantine attribute and rerun it:
+Nobody signs the SeeKi macOS binaries yet. If Gatekeeper blocks the downloaded binary, remove the quarantine attribute and rerun it:
 
 ```bash
 xattr -d com.apple.quarantine /path/to/seeki
@@ -169,11 +169,11 @@ Use `[display.columns]` overrides for names the heuristic gets wrong.
 
 ### Multiple Schemas
 
-PostgreSQL databases often organise tables across schemas (`public`, `reporting`, `audit`, …). SeeKi auto-discovers every non-system schema the DB user can access; during the setup wizard, tick the schemas you want exposed. The selection is saved to `seeki.toml` as `database.schemas`.
+PostgreSQL databases often organise tables across schemas (`public`, `reporting`, `audit`, …). SeeKi finds every non-system schema the DB user can access. In the setup wizard, tick the schemas you want to expose. SeeKi saves the selection to `seeki.toml` as `database.schemas`.
 
-- Display: tables in `public` are shown unqualified (`orders`); tables in other schemas are prefixed (`reporting.orders`). When the same bare name exists in multiple selected schemas, both are always shown qualified.
+- Display: SeeKi shows tables in `public` without a prefix (`orders`). It shows tables in other schemas with the schema prefix (`reporting.orders`). When the same bare name exists in multiple selected schemas, SeeKi always shows both with the prefix.
 - `tables.include` / `tables.exclude` accept either bare names (match any selected schema) or qualified `schema.table` pairs.
-- An empty `schemas = []` is rejected at startup.
+- SeeKi refuses an empty `schemas = []` at startup.
 
 ## Architecture
 
@@ -271,12 +271,12 @@ cargo clippy
 
 ## Security
 
-SeeKi is designed for internal/trusted networks. It is **read-only by design** -- no write operations are possible through the application.
+SeeKi targets internal/trusted networks. It is **read-only by design** -- no write operations are possible through the application.
 
-- Table and column names are validated (alphanumeric + underscore only) before any SQL interpolation
+- SeeKi validates table and column names (alphanumeric + underscore only) before any SQL interpolation
 - All user-supplied values use parameterized queries via sqlx
 - No SQL is ever visible to or writable by the end user
-- Authentication is planned for v0.3; until then, restrict access at the network level
+- Authentication comes in v0.3. Until then, restrict access at the network level
 
 ## Contributing
 
@@ -293,7 +293,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Attribution
 
-SeeKi is built with:
+SeeKi uses:
 - [Rust](https://www.rust-lang.org/) + [axum](https://github.com/tokio-rs/axum) + [sqlx](https://github.com/launchbadge/sqlx)
 - [Svelte 5](https://svelte.dev/) + [Vite](https://vitejs.dev/)
 - [RevoGrid](https://revolist.github.io/revogrid/) for virtual scrolling data grids
